@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prajwal M R — Product Manager</title>
+<meta name="description" content="Prajwal M R — product manager for AI products, based in Bengaluru. Case studies, experience and prototypes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);
+  --alt:light-dark(#f5f6f8,#171a20);
+  --ink:light-dark(#0f1115,#eef0f4);
+  --soft:light-dark(#5b616e,#a2a8b5);
+  --line:light-dark(#e4e6eb,#2a2e37);
+  --acc:light-dark(#2346e8,#8097ff);
+  --accFill:light-dark(#2346e8,#3651e6);
+  --tint:light-dark(#eef1ff,#1c2347);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5.2vw,58px)}
+h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:clamp(21px,2.2vw,26px);line-height:1.2}
+p{margin:0 0 14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(18px,4vw)}
+section{padding:clamp(64px,8vw,104px) 0}
+.lede{font-size:clamp(17px,1.5vw,18.5px);color:var(--soft);max-width:58ch}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:2px}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a.on{color:var(--ink);background:var(--alt)}
+nav a.cta{background:var(--ink);color:var(--bg);margin-left:6px}
+@media(max-width:700px){nav a:not(.cta){display:none}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn.primary{background:var(--accFill);border-color:var(--accFill);color:#fff}
+.btn svg{width:18px;height:18px}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 clamp(48px,6vw,72px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:var(--soft);margin-bottom:22px}
+.status i{width:9px;height:9px;border-radius:50%;background:#1aa86b;box-shadow:0 0 0 4px color-mix(in srgb,#1aa86b 20%,transparent)}
+.hero h1 b{color:var(--acc);font-weight:700}
+.hero .lede{margin:22px 0 30px}
+.portrait{margin:0;position:relative}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:24px;background:var(--alt)}
+.portrait figcaption{margin-top:14px;font-size:14.5px;color:var(--soft);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.portrait figcaption b{color:var(--ink);font-weight:600}
+@media(max-width:820px){.hero .top{grid-template-columns:1fr}.portrait{max-width:240px;order:-1}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+.stats div{padding:24px 20px 24px 0}
+.stats div+div{padding-left:20px;border-left:1px solid var(--line)}
+.stats b{display:block;font-size:clamp(28px,3vw,36px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.stats span{font-size:14.5px;color:var(--soft);line-height:1.45;display:block}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){padding-left:0;border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* case study tabs */
+.alt{background:var(--alt)}
+.work{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;margin-top:40px;align-items:start}
+.tabs{display:grid;gap:8px;position:sticky;top:88px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:16px 18px;transition:border-color .15s,box-shadow .15s}
+.tab small{display:block;font-size:13px;color:var(--soft);margin-bottom:4px;font-weight:500}
+.tab span{display:block;font-weight:600;font-size:15.5px;line-height:1.35}
+.tab:hover{border-color:var(--soft)}
+.tab[aria-selected=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:var(--bg)}
+.tab[aria-selected=true] small{color:var(--acc)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.5vw,40px)}
+.panel[hidden]{display:none}
+.panel .meta{font-size:14px;color:var(--soft);margin-bottom:10px;font-weight:500}
+.panel h3{margin-bottom:14px}
+.panel .problem{font-size:17px;color:var(--soft);margin-bottom:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+.label{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.did{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.did li{position:relative;padding-left:26px;font-size:15.5px;line-height:1.5}
+.did li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;background:var(--tint);box-shadow:inset 0 0 0 4px var(--tint),inset 0 0 0 14px var(--acc)}
+.box{background:var(--alt);border-radius:14px;padding:20px}
+.box .sub{font-size:13.5px;color:var(--soft);margin:-6px 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;font-size:14px;margin-bottom:12px}
+.bar .t{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar .f{height:100%;border-radius:5px;background:var(--soft);width:var(--w);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.panel:not(.shown) .bar .f{width:0}
+.bar.hi .f{background:var(--acc)}
+.bar.hi{font-weight:600}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.flow li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:14.5px;line-height:1.45;counter-increment:s}
+.flow li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
+.flow b{display:block;font-weight:600}
+.flow small{color:var(--soft);font-size:13.5px}
+.kv{display:grid;gap:12px}
+.kv div{display:flex;align-items:baseline;gap:12px}
+.kv b{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--acc);min-width:4.2em}
+.kv span{font-size:14px;color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--alt);color:var(--soft);font-weight:500}
+.foot a{font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:900px){
+  .work{grid-template-columns:1fr}
+  .tabs{position:static;display:flex;overflow-x:auto;gap:8px;padding-bottom:4px;scrollbar-width:none}
+  .tab{flex:0 0 min(78%,260px)}
+  .cols{grid-template-columns:1fr}
+}
+
+/* experience */
+.jobs{margin-top:36px;border-top:1px solid var(--line)}
+.job{border-bottom:1px solid var(--line)}
+.job button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:22px 0;min-height:44px}
+.job h3{font-size:clamp(18px,1.9vw,21px);letter-spacing:-.015em}
+.job .org{font-size:15px;color:var(--soft);margin-top:4px}
+.job .org b{color:var(--acc);font-weight:600}
+.job .when{font-size:14px;color:var(--soft);text-align:right;white-space:nowrap}
+.job .pm{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .2s}
+.job .pm::before,.job .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.job .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:opacity .2s}
+.job.open .pm::after{opacity:0}
+.job .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.job.open .body{grid-template-rows:1fr}
+.job .body>div{overflow:hidden}
+.job ul{margin:0 0 24px;padding-left:20px;max-width:75ch;color:var(--soft)}
+.job li{margin-bottom:6px}
+@media(max-width:620px){.job button{grid-template-columns:minmax(0,1fr) 24px}.job .when{grid-column:1;grid-row:2;text-align:left}}
+
+/* builds */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:40px;font-size:14.5px;font-weight:500;color:var(--soft)}
+.filters button:hover{color:var(--ink);border-color:var(--soft)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;background:var(--bg);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--soft);transform:translateY(-2px)}
+.card .meta{font-size:13.5px;color:var(--soft);margin-bottom:8px;font-weight:500}
+.card h3{font-size:19px;margin-bottom:8px;letter-spacing:-.015em}
+.card p{font-size:15px;color:var(--soft);flex:1;margin-bottom:10px}
+.card .links{display:flex;gap:16px;font-weight:600;font-size:15px}
+.card .links a{min-height:36px;display:inline-flex;align-items:center}
+
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.about>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.about h3{font-size:17px;margin-bottom:14px;letter-spacing:-.01em}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:14px;padding:6px 12px;border-radius:8px;background:var(--alt)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.edu>div{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--bg)}
+.edu .meta{font-size:13.5px;color:var(--soft);margin-bottom:6px;font-weight:500}
+.edu b{display:block;font-size:17px;margin-bottom:6px}
+.edu p{font-size:15px;color:var(--soft);margin:0}
+@media(max-width:860px){.about,.edu{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:#0f1115;color:#eef0f4;text-align:center}
+.contact h2{font-size:clamp(32px,4.4vw,48px);max-width:18ch;margin:0 auto 14px}
+.contact .lede{color:#a2a8b5;margin:0 auto}
+.contact .btns{justify-content:center;margin-top:30px}
+.contact .btn{background:transparent;border-color:#3a3f4a;color:#fff}
+.contact .btn:hover{border-color:#fff}
+.contact .btn.primary{background:#fff;border-color:#fff;color:#0f1115}
+.copyrow{margin-top:20px;font-size:15px;color:#a2a8b5}
+.copyrow button{background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 6px;min-height:44px}
+.contact :focus-visible{outline-color:#fff}
+footer{background:#0f1115;color:#8a909c;font-size:14px;padding:0 0 28px}
+footer .wrap{border-top:1px solid #2a2e37;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#eef0f4}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">Prajwal M R</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#builds">Projects</a>
+      <a href="#about">Skills</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap top">
+      <div>
+        <div class="status"><i></i>Open to Product Manager and APM roles</div>
+        <h1>I'm Prajwal, a product manager for <b>AI products</b>.</h1>
+        <p class="lede">I start with users and evidence, write the spec, and then build a working prototype to test it. Engineering degree in AI and machine learning, a year as a PM on an AI compliance product, and a 2026 product management fellowship at NextLeap.</p>
+        <div class="btns">
+          <a class="btn primary" href="#work">View my work</a>
+          <a class="btn" href="https://www.linkedin.com/in/prajwal-m-r-808637234/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/prajwalmrgowda" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+        </div>
+      </div>
+      <figure class="portrait">
+        <img src="photo.jpg" alt="Portrait of Prajwal M R" width="800" height="800">
+        <figcaption><span><b>Bengaluru, India</b></span><span>B.E. AI &amp; ML · NextLeap PM Fellow</span></figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div><b>1 year</b><span>as a product manager at RisKey</span></div>
+        <div><b>30%</b><span>efficiency gain on AI risk assessment</span></div>
+        <div><b>5</b><span>AI prototypes built in 2026</span></div>
+        <div><b>1</b><span>peer-reviewed publication</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="alt">
+    <div class="wrap">
+      <h2>Case studies</h2>
+      <p class="lede">Pick one to see the problem, what I did and the result.</p>
+      <div class="work">
+        <div class="tabs" role="tablist" aria-label="Case studies" id="tabs"></div>
+        <div id="panels"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lede">From machine learning engineering to product management. Click a role for details.</p>
+      <div class="jobs" id="jobs"></div>
+    </div>
+  </section>
+
+  <section id="builds" class="alt">
+    <div class="wrap">
+      <h2>Other projects</h2>
+      <p class="lede">Client work, AI assistants and the engineering projects that got me here.</p>
+      <div class="filters" id="filters" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>Skills and education</h2>
+      <p class="lede">A product manager who can read the code, query the data and talk to the model.</p>
+      <div class="about" id="skills"></div>
+      <div class="edu">
+        <div>
+          <div class="meta">Education · graduated June 2024</div>
+          <b>B.E. in Artificial Intelligence and Machine Learning</b>
+          <p>BNM Institute of Technology, Bengaluru (VTU)</p>
+        </div>
+        <div>
+          <div class="meta">Certifications</div>
+          <b>Google Data Analytics Professional Certificate</b>
+          <p>Plus machine learning and deep learning courses (Infosys Springboard). <a href="https://www.coursera.org/account/accomplishments/professional-cert/IB9I7EK0FWMG" target="_blank" rel="noopener">Verify certificate</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's build something people use.</h2>
+      <p class="lede">I'm looking for product manager and associate product manager roles, especially on AI products.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:prajwalmr920@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/prajwal-m-r-808637234/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/prajwalmrgowda" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="copyrow">prajwalmr920@gmail.com <button type="button" id="copy">Copy</button></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Prajwal M R</span>
+    <span>Bengaluru, India · <a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+
+  const bars = (title, sub, rows, max = 100, unit = '%') =>
+    `<div class="box"><div class="label">${title}</div><div class="sub">${sub}</div>${rows.map(([l, v, hi]) =>
+      `<div class="bar${hi ? ' hi' : ''}"><span>${l}</span><div class="t"><div class="f" style="--w:${v / max * 100}%"></div></div><em>${v}${unit}</em></div>`).join('')}</div>`;
+  const flow = (title, rows) =>
+    `<div class="box"><div class="label">${title}</div><ol class="flow">${rows.map(([t, d]) => `<li><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></div>`;
+
+  const cases = [
+    {
+      short: 'ChatGPT voice input', meta: 'NextLeap PM Fellowship · 2026',
+      title: 'Making voice input the default way to talk to ChatGPT on mobile',
+      problem: 'Tier-1 metro professionals open ChatGPT every day and know voice exists, yet almost none of them use it. Research showed this was a conversion gap, not an awareness gap.',
+      did: [
+        'Ran a 45-response survey and 6 interviews; found three root causes: social discomfort, a need to review before sending, and unfamiliarity.',
+        'Hands-on testing found the real blocker: two unlabelled controls while recording, one that lets you edit and one that sends instantly.',
+        'Scored three directions with RICE and chose to merge live transcription into the chat box with one mic control.',
+        'Wrote the PRD with state logic, error states, an A/B test plan and guardrail metrics, then built the prototype.'
+      ],
+      side: bars('Aware of voice, but not using it', 'Survey of ChatGPT mobile users, n = 45', [['Know voice exists', 87, 1], ['Prefer typing', 56], ['Use voice regularly', 9]])
+          + '<div style="height:12px"></div>'
+          + bars('Solution directions, RICE score', 'Reach × Impact × Confidence ÷ Effort', [['Merge voice into chat box', 144, 1], ['Guided first use', 42], ['Discreet mode', 30]], 144, ''),
+      tags: ['User research', 'RICE', 'PRD', 'A/B test design', 'Prototype'],
+      link: ['Try the prototype', 'https://chatgptprototype.vercel.app/']
+    },
+    {
+      short: 'Repeat bookings, home services', meta: 'NextLeap graduation project · 2026 · independent, not affiliated with Urban Company',
+      title: "Why don't customers book a second home service?",
+      problem: 'A two-part project on repeat bookings for a home-services marketplace: an AI discovery engine that finds the reasons in public reviews, and an AI companion that tests a fix with real users.',
+      did: [
+        'Built a discovery engine that collects reviews from 6 public sources daily, tags them against a 10-theme codebook with an LLM, and drops any tag not backed by a verbatim quote.',
+        'Validated the model against a hand-labelled golden set, fixed biased instructions in a second version, and weighted results to offset 1★/5★ review bias.',
+        'Designed a home companion that turns a household problem in plain words into one of six outcomes, using OpenAI function calling with strict schemas.',
+        'Made safety independent of the model: a rule-based hazard check first, curated facts, and an output guard that blocks invented prices or bookings.'
+      ],
+      side: flow('How the discovery engine works', [['Collect', 'Reviews from 6 public sources, daily'], ['Tag', 'LLM labels theme and repeat signal'], ['Verify', 'Every tag must quote the review'], ['Validate', 'Golden set for precision and recall'], ['Synthesise', 'Drivers vs. barriers, ranked']]),
+      tags: ['Discovery research', 'LLM evaluation', 'Function calling', 'AI safety', 'Streamlit']
+    },
+    {
+      short: 'IAM Permissions Explorer', meta: 'Product assignment · AccuKnox · 2026',
+      title: "Helping security teams remove cloud access they don't need",
+      problem: 'Security engineers can already see excess cloud permissions. What stops them from removing them is the fear of breaking production. I designed one flow around that fear: find the riskiest gap, understand it, fix it safely.',
+      did: [
+        'Confidence labels on every permission (Safe to remove, Review, Keep), and never "Safe" where logs have gaps.',
+        'A pre-change check that replays 90 days of activity against the new policy, with one-click rollback.',
+        'Phased roadmap: MVP on AWS first; Slack, Jira, Terraform and other clouds next; auto-fix only once rollback rates earn that trust.'
+      ],
+      side: `<div class="box"><div class="label">Six-month targets</div><div class="sub">North star and guardrails</div><div class="kv">
+        <div><b>30%+</b><span>of granted permissions actually used</span></div>
+        <div><b>&lt; 7 days</b><span>median time from flag to fix</span></div>
+        <div><b>&lt; 2</b><span>rollbacks per 100 fixes</span></div></div></div>`,
+      tags: ['B2B SaaS', 'Cloud security', 'Wireframes', 'Prioritisation', 'Metrics']
+    },
+    {
+      short: 'ReviewTrace', meta: 'NextLeap · RAG and context engineering · 2026',
+      title: 'ReviewTrace: turning customer reviews into a weekly product pulse',
+      problem: 'A prototype that reads 512 ChatGPT app reviews, groups them into themes, writes a weekly product pulse and explains a renewal-fee complaint from official policy sources. Nothing leaves the app without a human approving it.',
+      did: [
+        'Sends approved summaries to Google Docs through real MCP calls, or drafts an email locally.',
+        "Validates uploads row by row with clear errors, and refuses to run when there isn't enough evidence.",
+        "Documents its own limits plainly: no claims of semantic search or autonomous drafting it doesn't do."
+      ],
+      side: flow('From reviews to action', [['Ingest', 'CSV checked for dates and duplicates'], ['Classify', 'Five bounded themes'], ['Pulse', 'Every claim linked to reviews'], ['Explain', 'Fee answered from policy text'], ['Approve', 'A person signs off before sending']]),
+      tags: ['MCP', 'RAG', 'Human in the loop', 'Python'],
+      link: ['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']
+    }
+  ];
+
+  $('tabs').innerHTML = cases.map((c, i) =>
+    `<button class="tab" role="tab" id="tab${i}" aria-controls="p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${c.meta.split(' · ')[0]}</small><span>${c.short}</span></button>`).join('');
+  $('panels').innerHTML = cases.map((c, i) =>
+    `<article class="panel" role="tabpanel" id="p${i}" aria-labelledby="tab${i}" ${i ? 'hidden' : ''}>
+      <div class="meta">${c.meta}</div><h3>${c.title}</h3><p class="problem">${c.problem}</p>
+      <div class="cols"><div><div class="label">What I did</div><ul class="did">${c.did.map(d => `<li>${d}</li>`).join('')}</ul></div><div>${c.side}</div></div>
+      <div class="foot"><div class="tags">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.link ? `<a href="${c.link[1]}" target="_blank" rel="noopener">${c.link[0]} →</a>` : ''}</div>
+    </article>`).join('');
+
+  const tabs = [...document.querySelectorAll('.tab')];
+  const select = i => {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; $('p' + j).hidden = i !== j; $('p' + j).classList.remove('shown'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => $('p' + i).classList.add('shown')));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = (i + d + tabs.length) % tabs.length;
+      tabs[n].focus(); select(n);
+    });
+  });
+  select(0);
+
+  const jobs = [
+    ['Product Management Fellow', 'NextLeap', 'Aug – Dec 2026 · Bengaluru', [
+      'Ran end-to-end product work on real products: research, PRDs, prioritisation, metrics and prototypes.',
+      'Built AI prototypes with RAG, MCP and function calling to test product ideas, including a graduation project on repeat bookings.']],
+    ['Product Management Trainee → Junior Technical PM', 'RisKey', 'Dec 2024 – Dec 2025 · Netherlands, remote', [
+      'Developed EthiAI, a quiz-based AI compliance tool (MVP) that helps companies meet the EU AI Act.',
+      'Improved the efficiency of AI-driven risk assessment models by 30% through prompt engineering.',
+      'Owned product logic, contributed to frontend development and shaped client interaction workflows across teams.',
+      'Converted from trainee to a full-time role on the strength of this work.']],
+    ['Data Analytics Trainee', 'MedTourEasy', 'Oct – Nov 2024 · Remote', [
+      'Analysed 1,000+ records with Pandas and NumPy, found a 2–3 year age difference between left- and right-handed people, and visualised the results.']],
+    ['Machine Learning Project Intern', 'Hindustan Aeronautics Limited (MCSRDC)', 'Aug – Sep 2023 · Bengaluru', [
+      'Built an autonomous aircraft take-off system with reinforcement learning, improving efficiency by 12% and reducing take-off variability by 15%.',
+      'Trained models in TensorFlow and PyTorch with 95% real-time decision accuracy.']]
+  ];
+  $('jobs').innerHTML = jobs.map(([role, org, when, pts], i) =>
+    `<div class="job${i < 2 ? ' open' : ''}"><button type="button" aria-expanded="${i < 2}" aria-controls="j${i}">
+      <span><h3>${role}</h3><div class="org"><b>${org}</b></div></span><span class="when">${when}</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="body" id="j${i}"><div><ul>${pts.map(p => `<li>${p}</li>`).join('')}</ul></div></div></div>`).join('');
+  document.querySelectorAll('.job button').forEach(b => b.addEventListener('click', () => {
+    const open = b.parentElement.classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+  }));
+
+  const builds = [
+    ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'A responsive, premium website for a foot reflexology brand, built with plain HTML, CSS and JavaScript.', [['Visit site', 'https://footreflexe.in'], ['Code', 'https://github.com/prajwalmrgowda/foot-reflexe']]],
+    ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Point-of-sale, billing and branch management for an aesthetic clinic and a spa, with role-based logins for admins, managers and front desk.', []],
+    ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers factual questions about five mutual fund schemes with one cited source per answer, and refuses investment advice or personal data.', []],
+    ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'An AI tutor for high-school students using BERT-style language models fine-tuned on educational data. Published in IJSET.', [['Read the paper', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf']]],
+    ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Detects kidney stones in medical images using SVM and CNN models, with image preprocessing for cleaner feature extraction.', []],
+    ['Engineering', 'Android · 2023', 'Fitness tracking app', 'An Android app to log workouts and track progress, plus an earlier database system for tracking prison visitors.', []]
+  ];
+  const kinds = ['All', 'AI', 'Client', 'Engineering'];
+  const names = { All: 'All', AI: 'AI products', Client: 'Client work', Engineering: 'Engineering' };
+  $('filters').innerHTML = kinds.map((k, i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${names[k]}</button>`).join('');
+  const draw = k => {
+    $('grid').innerHTML = builds.filter(b => k === 'All' || b[0] === k).map(([, meta, title, body, links]) =>
+      `<div class="card"><div class="meta">${meta}</div><h3>${title}</h3><p>${body}</p>${links.length ? `<div class="links">${links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${t} →</a>`).join('')}</div>` : ''}</div>`).join('');
+  };
+  document.querySelectorAll('#filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw(b.dataset.k);
+  }));
+  draw('All');
+
+  const skills = [
+    ['Product', ['User research', 'PRDs', 'RICE and MoSCoW', 'Metrics and guardrails', 'A/B test design', 'Roadmaps', 'Agile and Scrum']],
+    ['AI', ['LLM products', 'Prompt engineering', 'RAG', 'Function calling', 'MCP', 'Golden-set evaluation', 'AI safety', 'Fine-tuning']],
+    ['Data and build', ['SQL', 'Python', 'Pandas', 'Scikit-learn', 'Power BI', 'TensorFlow', 'PyTorch', 'Streamlit', 'JavaScript', 'Node.js', 'Git', 'AWS']]
+  ];
+  $('skills').innerHTML = skills.map(([h, items]) => `<div><h3>${h}</h3><div class="pills">${items.map(s => `<span>${s}</span>`).join('')}</div></div>`).join('');
+
+  const links = [...document.querySelectorAll('nav a:not(.cta)')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['work', 'experience', 'builds', 'about'].forEach(id => spy.observe($(id)));
+
+  const copy = $('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('prajwalmr920@gmail.com'); copy.textContent = 'Copied'; }
+    catch (e) { copy.textContent = 'Select and copy the address'; }
+    setTimeout(() => { copy.textContent = 'Copy'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
