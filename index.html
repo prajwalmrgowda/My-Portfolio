@@ -51,7 +51,15 @@ nav{display:flex;align-items:center;gap:4px}
 nav a{text-decoration:none;font-size:14.5px;font-weight:500;padding:10px 12px;color:var(--soft);transition:color .2s}
 nav a:hover,nav a.on{color:var(--ink)}
 nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 18px;margin-left:8px}
-@media(max-width:720px){nav a:not(.cta):not(.res){display:none}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);place-items:center;align-content:center;gap:5px;margin-left:8px}
+.menu i{display:block;width:16px;height:1.5px;background:var(--ink);transition:transform .25s}
+.menu[aria-expanded=true] i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.menu[aria-expanded=true] i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.sheet{border-top:1px solid var(--line);padding:8px max(18px,4vw) 18px;display:grid;background:var(--bg)}
+.sheet[hidden]{display:none}
+.sheet a{font-family:var(--serif);font-size:34px;line-height:1.1;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet a:last-child{border-bottom:0;font-family:var(--sans);font-size:16px;font-weight:600;padding-top:16px}
+@media(max-width:720px){nav a:not(.cta){display:none}.menu{display:grid}header .wrap{height:60px}}
 
 /* hero */
 .hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
@@ -86,7 +94,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .photo{margin:0}
 .photo .frame{overflow:hidden;border-radius:4px;background:var(--alt)}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 28%;filter:grayscale(1) contrast(1.05);transition:filter .6s,transform .8s}
-.photo:hover img{filter:none;transform:scale(1.02)}
+@media(hover:hover){.photo:hover img{filter:none;transform:scale(1.02)}}
 .photo figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);padding-top:12px}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.photo img{aspect-ratio:4/3}}
 
@@ -108,7 +116,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .cases{border-top:1px solid var(--line)}
 .case{border-bottom:1px solid var(--line)}
 .case>button{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 56px;gap:24px;align-items:center;width:100%;text-align:left;padding:clamp(24px,3vw,36px) 0;transition:padding .3s}
-.case>button:hover{padding-left:12px}
+@media(hover:hover){.case>button:hover{padding-left:12px}}
 .case .m{font-size:13.5px;color:var(--soft);line-height:1.45}
 .case .m b{display:block;color:var(--ink);font-weight:600}
 .case h3{font-size:clamp(30px,3.8vw,54px);line-height:1.02;letter-spacing:-.015em;transition:color .25s}
@@ -187,8 +195,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;min-height:270px;transition:background .3s,color .3s;animation:fade .45s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
-.card:hover{background:var(--ink);color:var(--bg)}
-.card:hover .m,.card:hover p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+@media(hover:hover){.card:hover{background:var(--ink);color:var(--bg)}
+.card:hover .m,.card:hover p{color:color-mix(in srgb,var(--bg) 70%,transparent)}}
 .card .m{font-size:13px;color:var(--soft);margin-bottom:auto;padding-bottom:24px;transition:color .3s}
 .card h3{font-size:30px;line-height:1.05;margin-bottom:10px}
 .card p{font-size:15px;color:var(--soft);margin-bottom:12px;transition:color .3s}
@@ -200,7 +208,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .skills h3{font-size:36px;padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0}
 .skills li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;transition:padding .2s,color .2s}
-.skills li:hover{padding-left:8px;color:var(--acc)}
+@media(hover:hover){.skills li:hover{padding-left:8px;color:var(--acc)}}
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
 .edu .m{font-size:13.5px;color:var(--soft);margin-bottom:8px}
 .edu b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-bottom:10px}
@@ -232,6 +240,48 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
 .js .rv.in{opacity:1;transform:none}
 
+/* phones */
+@media(max-width:600px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  h2{font-size:clamp(44px,13vw,56px)}
+  .kicker{margin:14px 0 28px;gap:6px}
+  .hero{padding:20px 0 48px}
+  .name{font-size:22vw}
+  .hgrid{padding-top:20px;gap:28px}
+  .role{font-size:clamp(30px,8.6vw,38px);margin-bottom:18px}
+  .intro{margin-bottom:24px}
+  .btns .btn{flex:1 1 0;justify-content:center;padding:0 16px}
+  .badges{gap:10px}
+  .marquee{padding:14px 0}
+  .nums div{padding:22px 14px 22px 0}
+  .nums div+div{padding-left:14px}
+  .nums b{font-size:48px}
+  .nums span{font-size:13.5px}
+  .case>button{padding:22px 0}
+  .case h3{font-size:clamp(27px,7.6vw,32px)}
+  .feat{gap:20px}
+  .feat .lead{font-size:21px}
+  .box{padding:18px}
+  .bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 2.6em;gap:10px}
+  .flow li{grid-template-columns:5.6em minmax(0,1fr)}
+  .kv b{font-size:28px}
+  .job>button{padding:20px 0}
+  .job h3{font-size:25px}
+  .job .when{font-size:18px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(18px,4vw));padding-inline:max(18px,4vw);scrollbar-width:none}
+  .filters button{flex:none}
+  .card{min-height:0;padding:22px}
+  .card .m{padding-bottom:14px}
+  .card h3{font-size:26px}
+  .skills h3{font-size:30px}
+  .contact h2{font-size:26vw}
+  .mail{gap:12px}
+  .social a{flex:1 1 calc(50% - 10px);justify-content:center;padding:0 12px}
+  .foot{margin-top:56px}
+}
+@media(hover:none){.photo img{filter:none}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -253,7 +303,11 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       <a href="#skills">Skills</a>
       <a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener" class="res">Resume</a>
       <a class="cta" href="#contact">Contact</a>
+      <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i><i></i></button>
     </nav>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
   </div>
 </header>
 
@@ -359,6 +413,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 <script>
 {
   const $ = id => document.getElementById(id);
+  const phone = matchMedia('(max-width: 600px)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const words = ['User research', 'PRDs', 'RICE', 'RAG', 'MCP', 'Function calling', 'A/B tests', 'Golden-set evals', 'Prototypes', 'Metrics'];
@@ -431,8 +486,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   ];
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   $('cases').innerHTML = cases.map((c, i) => `
-    <article class="case rv${i === 0 ? ' open' : ''}">
-      <button type="button" aria-expanded="${i === 0}" aria-controls="c${i}">
+    <article class="case rv${i === 0 && !phone ? ' open' : ''}">
+      <button type="button" aria-expanded="${i === 0 && !phone}" aria-controls="c${i}">
         <span class="m"><b>${c.org}</b>${c.yr}</span><h3>${c.title}</h3><span class="arrow">${arrow}</span>
       </button>
       <div class="body" id="c${i}"><div><div class="feat">
@@ -462,8 +517,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       'Trained models in TensorFlow and PyTorch with 95% real-time decision accuracy.']]
   ];
   $('jobs').innerHTML = jobs.map(([when, role, org, where, pts], i) => `
-    <div class="job rv${i < 2 ? ' open' : ''}">
-      <button type="button" aria-expanded="${i < 2}" aria-controls="j${i}">
+    <div class="job rv${i < (phone ? 1 : 2) ? ' open' : ''}">
+      <button type="button" aria-expanded="${i < (phone ? 1 : 2)}" aria-controls="j${i}">
         <span class="when">${when}</span><span><h3>${role}</h3><div class="org">${org} <span>· ${where}</span></div></span>
         <span class="pm"><span class="o">Show +</span><span class="c">Hide −</span></span>
       </button>
@@ -528,6 +583,12 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   ['work', 'experience', 'projects', 'skills'].forEach(id => spy.observe($(id)));
+
+  const menu = $('menu'), sheet = $('sheet');
+  const setMenu = open => { menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); sheet.hidden = !open; };
+  menu.addEventListener('click', () => setMenu(sheet.hidden));
+  sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   const copy = $('copy');
   copy.addEventListener('click', async () => {
