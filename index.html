@@ -231,7 +231,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .more button:hover{background:var(--ink);color:var(--bg)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .skills h3{font-size:36px;padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0}
 .skills li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;transition:padding .2s,color .2s}
@@ -241,6 +241,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .edu b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-bottom:10px}
 .edu p{color:var(--soft);font-size:15px;margin:0}
 .edu a{color:var(--acc);font-weight:600}
+@media(max-width:1080px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.skills,.edu{grid-template-columns:1fr}}
 
 /* contact */
@@ -597,7 +598,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const skills = [
     ['Product', ['User research and interviews', 'PRDs and requirement gathering', 'Prioritisation (RICE, MoSCoW)', 'Metrics, north stars and guardrails', 'A/B test design', 'Roadmaps, Agile and Scrum']],
     ['AI', ['LLM products and prompt engineering', 'RAG and context engineering', 'Function calling and MCP', 'Evaluation with golden sets', 'Guardrails and AI safety', 'Model fine-tuning']],
-    ['Data and build', ['SQL and Python', 'Pandas, NumPy, Scikit-learn', 'Power BI and Matplotlib', 'TensorFlow and PyTorch', 'Streamlit, HTML, JavaScript, Node.js', 'Git and AWS']]
+    ['Data and build', ['SQL and Python', 'Pandas, NumPy, Scikit-learn', 'Power BI and Matplotlib', 'TensorFlow and PyTorch', 'Streamlit, HTML, JavaScript, Node.js', 'Git and AWS']],
+    ['Tools', ['ChatGPT', 'Claude', 'Cursor', 'Figma', 'n8n', 'Vercel and GitHub']]
   ];
   $('skillcols').innerHTML = skills.map(([h, items]) => `<div><h3>${h}</h3><ul>${items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
 
