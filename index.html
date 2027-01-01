@@ -203,6 +203,33 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .card .links{display:flex;gap:18px;font-weight:600;font-size:14.5px}
 .card .links a{min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px}
 
+/* github */
+.golinks{display:flex;flex-wrap:wrap;gap:4px 20px}
+.gh{border:1px solid var(--line);border-radius:4px;padding:clamp(18px,3vw,28px)}
+.cal-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cal-head b{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.cal-head a{font-size:14.5px;font-weight:600;color:var(--acc);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.cal-scroll{overflow-x:auto;scrollbar-width:thin;padding-bottom:6px}
+.cal{display:grid;grid-template-rows:16px repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(11px,1fr);gap:3px;min-width:680px}
+.cal .mo{font-size:11.5px;color:var(--soft);white-space:nowrap;grid-row:1;line-height:16px}
+.cal i{aspect-ratio:1;border-radius:2px;display:block;cursor:pointer;outline-offset:1px}
+.cal i.on{outline:2px solid var(--ink)}
+.l0{background:light-dark(#ebedf0,#1d2026)}.l1{background:light-dark(#9be9a8,#0e4429)}.l2{background:light-dark(#40c463,#006d32)}.l3{background:light-dark(#30a14e,#26a641)}.l4{background:light-dark(#216e39,#39d353)}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.legend{display:inline-flex;align-items:center;gap:3px}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:14px}
+.repo{border:1px solid var(--line);border-radius:4px;padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .2s,transform .2s;animation:fade .45s ease both}
+@media(hover:hover){.repo:hover{border-color:var(--ink);transform:translateY(-2px)}.repo:hover .rn{color:var(--acc)}}
+.rn{font-weight:600;font-size:16px;overflow-wrap:anywhere;transition:color .2s}
+.rd{font-size:14.5px;color:var(--soft);flex:1;margin:0}
+.rm{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft)}
+.rm span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.more{margin-top:18px;text-align:center}
+.more button{border:1px solid var(--ink);border-radius:999px;padding:0 24px;min-height:46px;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.more button:hover{background:var(--ink);color:var(--bg)}
+
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .skills h3{font-size:36px;padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6px}
@@ -300,6 +327,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
+      <a href="#github">GitHub</a>
       <a href="#skills">Skills</a>
       <a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener" class="res">Resume</a>
       <a class="cta" href="#contact">Contact</a>
@@ -307,7 +335,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     </nav>
   </div>
   <div class="sheet" id="sheet" hidden>
-    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#skills">Skills</a><a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
   </div>
 </header>
 
@@ -367,6 +395,20 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       <div class="kicker rv"><b>Built along the way</b><span>Client work, AI assistants and the engineering projects that got me here.</span></div>
       <div class="filters" id="filters" aria-label="Filter projects"></div>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="github" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">On <span class="it">GitHub</span></h2>
+      <div class="kicker rv"><b>Live from GitHub</b><span id="ghsum">My public repositories and contribution activity.</span></div>
+      <div class="gh rv">
+        <div class="cal-head"><b id="ghtotal">Contributions in the last year</b><a href="https://github.com/prajwalmrgowda" target="_blank" rel="noopener">View profile ↗</a></div>
+        <div class="cal-scroll" id="calscroll"><div class="cal" id="cal" role="img" aria-label="GitHub contribution calendar for the last year"></div></div>
+        <div class="cal-foot"><span id="caltip">Hover or tap a square to see the day.</span><span class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
+      </div>
+      <div class="repos" id="repos"></div>
+      <div class="more"><button type="button" id="morerepos" hidden>Show all repositories</button></div>
     </div>
   </section>
 
@@ -439,7 +481,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       side: bars('Aware of voice, but not using it', 'Survey of ChatGPT mobile users, n = 45', [['Know voice exists', 87, 1], ['Prefer typing', 56], ['Use voice regularly', 9]])
           + bars('Solution directions by RICE score', 'Reach × Impact × Confidence ÷ Effort', [['Merge into chat box', 144, 1], ['Guided first use', 42], ['Discreet mode', 30]], 144, ''),
       tags: ['User research', 'RICE', 'PRD', 'A/B test design', 'Prototype'],
-      link: ['Try the prototype', 'https://chatgptprototype.vercel.app/']
+      links: [['Try the prototype', 'https://chatgptprototype.vercel.app/'], ['Code', 'https://github.com/prajwalmrgowda/chatgpt-speak-then-edit-prototype']]
     },
     {
       org: 'NextLeap graduation project', yr: '2026 · Marketplace · independent, not affiliated with Urban Company',
@@ -453,7 +495,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: flow('How the discovery engine works', [['Collect', 'Reviews from 6 public sources, daily'], ['Tag', 'LLM labels theme and repeat signal'], ['Verify', 'Every tag must quote the review'], ['Validate', 'Golden set, precision and recall'], ['Synthesise', 'Drivers vs. barriers, ranked']]),
       tags: ['Discovery research', 'LLM evaluation', 'Function calling', 'AI safety', 'Streamlit'],
-      link: ['Read the project deck', 'https://assets.nextleap.app/submissions/NL_UrbanCompany-e090c86d-f04c-40a6-b37f-cfd3abb1b031.pdf']
+      links: [['Project deck', 'https://assets.nextleap.app/submissions/NL_UrbanCompany-e090c86d-f04c-40a6-b37f-cfd3abb1b031.pdf'], ['Discovery engine code', 'https://github.com/prajwalmrgowda/UC_AI-Discovery-Engine'], ['Companion code', 'https://github.com/prajwalmrgowda/UC-Home-Companion']]
     },
     {
       org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
@@ -468,7 +510,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <div><b>30%+</b><span>of granted permissions actually used</span></div>
         <div><b>&lt;7d</b><span>median time from flag to fix</span></div>
         <div><b>&lt;2</b><span>rollbacks per 100 fixes</span></div></div></div>`,
-      tags: ['B2B SaaS', 'Cloud security', 'Wireframes', 'Prioritisation', 'Metrics']
+      tags: ['B2B SaaS', 'Cloud security', 'Wireframes', 'Prioritisation', 'Metrics'],
+      links: [['Case study on GitHub', 'https://github.com/prajwalmrgowda/IAM-PERMISSIONS-EXPLORER']]
     },
     {
       org: 'NextLeap · RAG and context engineering', yr: '2026 · AI tooling',
@@ -481,7 +524,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: flow('From reviews to action', [['Ingest', 'CSV checked for dates and duplicates'], ['Classify', 'Five bounded themes'], ['Pulse', 'Every claim linked to reviews'], ['Explain', 'Fee answered from policy text'], ['Approve', 'A person signs off first']]),
       tags: ['MCP', 'RAG', 'Human in the loop', 'Python'],
-      link: ['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']
+      links: [['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']]
     }
   ];
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -494,7 +537,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <span class="sp"></span><p class="lead">${c.lead}</p>
         <span class="sp"></span><div class="left"><h4>What I did</h4><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul></div>
         <div class="side">${c.side}</div>
-        <span class="sp"></span><div class="tags"><div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.link ? `<a class="go" href="${c.link[1]}" target="_blank" rel="noopener">${c.link[0]} ↗</a>` : ''}</div>
+        <span class="sp"></span><div class="tags"><div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.links ? `<div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>` : ''}</div>
       </div></div></div>
     </article>`).join('');
 
@@ -534,7 +577,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'A responsive, premium website for a foot reflexology brand, built with plain HTML, CSS and JavaScript.', [['Visit site ↗', 'https://footreflexe.in']]],
     ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Point-of-sale, billing and branch management for an aesthetic clinic and a spa, with role-based logins for admins, managers and front desk.', []],
     ['AI', 'MVP · JavaScript · RisKey', 'EthiAI, EU AI Act compliance check', 'A quiz-based assessment that scores an AI system against EU AI Act risk categories and generates a PDF report.', []],
-    ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers factual questions about five mutual fund schemes with one cited source per answer, and refuses investment advice or personal data.', []],
+    ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers factual questions about five mutual fund schemes with one cited source per answer, and refuses investment advice or personal data.', [['Code ↗', 'https://github.com/prajwalmrgowda/RAG-Chatbot']]],
     ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'An AI tutor for high-school students using language models such as BERT, fine-tuned on educational data. Published in the International Journal of Science, Engineering and Technology.', [['Read the paper ↗', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf'], ['Code ↗', 'https://github.com/prajwalmrgowda/AIVA-Personalized-AI-Tutor']]],
     ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Detects kidney stones in CT scan images using CNN and SVM classifiers, with image preprocessing for cleaner feature extraction.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]],
     ['Engineering', 'Android · 2023', 'Fitness tracking app', 'An Android app to log workouts and track progress, plus an earlier database system for managing and tracking prison visitors.', []]
@@ -557,6 +600,89 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     ['Data and build', ['SQL and Python', 'Pandas, NumPy, Scikit-learn', 'Power BI and Matplotlib', 'TensorFlow and PyTorch', 'Streamlit, HTML, JavaScript, Node.js', 'Git and AWS']]
   ];
   $('skillcols').innerHTML = skills.map(([h, items]) => `<div><h3>${h}</h3><ul>${items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
+
+  // GitHub: repos and contribution calendar, fetched live
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const USER = 'prajwalmrgowda';
+  const langColor = { Python: '#3572A5', HTML: '#e34c26', JavaScript: '#f1e05a', 'Jupyter Notebook': '#DA5B0B', CSS: '#563d7c', TypeScript: '#3178c6' };
+  const ago = iso => {
+    const d = Math.round((Date.now() - new Date(iso)) / 864e5);
+    if (d < 1) return 'today';
+    if (d < 2) return 'yesterday';
+    if (d < 31) return d + ' days ago';
+    const m = Math.round(d / 30.4);
+    return m < 12 ? m + (m === 1 ? ' month ago' : ' months ago') : Math.round(m / 12) + (m < 18 ? ' year ago' : ' years ago');
+  };
+  const nice = n => n.replace(/[-_]+/g, ' ');
+  const fallback = [
+    ['RAG-Chatbot', 'A facts-only RAG chatbot for mutual fund schemes', 'Python'],
+    ['UC_AI-Discovery-Engine', "AI discovery engine: why customers do or don't book a home service again", 'Python'],
+    ['UC-Home-Companion', 'AI household-service companion', 'Python'],
+    ['IAM-PERMISSIONS-EXPLORER', 'Product case study: IAM Permissions Explorer', null],
+    ['reviewtrace', 'Customer review insights and approval-gated Google Docs workflow', 'Python'],
+    ['chatgpt-speak-then-edit-prototype', 'Interactive mobile prototype: voice input with an editable draft', 'HTML']
+  ].map(([name, description, language]) => ({ name, description, language, html_url: 'https://github.com/' + USER + '/' + name }));
+  let repos = [], showAll = false;
+  const moreBtn = $('morerepos');
+  const drawRepos = () => {
+    const list = showAll ? repos : repos.slice(0, 6);
+    $('repos').innerHTML = list.map((r, i) => `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener" style="animation-delay:${i * 50}ms">
+      <span class="rn">${esc(nice(r.name))}</span><p class="rd">${esc(r.description || 'No description yet.')}</p>
+      <span class="rm">${r.language ? `<span><i class="dot" style="background:${langColor[r.language] || '#8b8b8b'}"></i>${esc(r.language)}</span>` : ''}${r.pushed_at ? `<span>Updated ${ago(r.pushed_at)}</span>` : ''}${r.stargazers_count ? `<span>★ ${+r.stargazers_count}</span>` : ''}</span></a>`).join('');
+    moreBtn.hidden = repos.length <= 6;
+    moreBtn.textContent = showAll ? 'Show fewer' : `Show all ${repos.length} repositories`;
+  };
+  moreBtn.addEventListener('click', () => { showAll = !showAll; drawRepos(); });
+  fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(list => { repos = list.filter(r => !r.fork && !r.private && !r.archived); if (!repos.length) throw 0; })
+    .catch(() => { repos = fallback; })
+    .then(drawRepos);
+
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      const days = (data.contributions || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
+      if (!days.length) throw 0;
+      const total = days.reduce((a, d) => a + (+d.count || 0), 0);
+      $('ghtotal').textContent = `${total} contributions in the last year`;
+      const active = days.filter(d => d.count > 0).length;
+      $('ghsum').textContent = `Active on ${active} days in the last year. Updates automatically.`;
+      const lead = parse(days[0].date).getDay();
+      let html = '', col = 0, lastMonth = -1;
+      const cells = Array(lead).fill(null).concat(days);
+      for (let i = 0; i < cells.length; i += 7) {
+        const week = cells.slice(i, i + 7);
+        const start = week.find(d => d && parse(d.date).getDate() <= 7);
+        const m = start ? parse(start.date).getMonth() : -1;
+        html += `<span class="mo">${m >= 0 && m !== lastMonth && i + 14 < cells.length ? months[m] : ''}</span>`;
+        if (m >= 0) lastMonth = m;
+        week.forEach(d => {
+          html += d ? `<i class="l${Math.max(0, Math.min(4, +d.level || 0))}" data-c="${+d.count || 0}" data-d="${d.date}" tabindex="-1"></i>` : '<span></span>';
+        });
+        for (let k = week.length; k < 7; k++) html += '<span></span>';
+        col++;
+      }
+      $('cal').innerHTML = html;
+      $('cal').style.gridTemplateColumns = `repeat(${col},minmax(11px,1fr))`;
+      const sc = $('calscroll'); sc.scrollLeft = sc.scrollWidth;
+      let on = null;
+      const show = el => {
+        if (!el || el.tagName !== 'I') return;
+        on && on.classList.remove('on'); on = el; el.classList.add('on');
+        const c = +el.dataset.c, d = parse(el.dataset.d);
+        $('caltip').textContent = `${c === 0 ? 'No' : c} contribution${c === 1 ? '' : 's'} on ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+      };
+      $('cal').addEventListener('mouseover', e => show(e.target));
+      $('cal').addEventListener('click', e => show(e.target));
+    })
+    .catch(() => {
+      $('ghtotal').textContent = 'Contribution activity';
+      $('calscroll').innerHTML = `<p style="margin:0;color:var(--soft)">The activity chart couldn't load right now. <a href="https://github.com/${USER}" target="_blank" rel="noopener" style="color:var(--acc)">See it on GitHub ↗</a></p>`;
+      document.querySelector('.cal-foot').hidden = true;
+    });
 
   const rv = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
@@ -582,7 +708,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'experience', 'projects', 'skills'].forEach(id => spy.observe($(id)));
+  ['work', 'experience', 'projects', 'github', 'skills'].forEach(id => spy.observe($(id)));
 
   const menu = $('menu'), sheet = $('sheet');
   const setMenu = open => { menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); sheet.hidden = !open; };
