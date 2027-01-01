@@ -67,13 +67,13 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
 /* hero */
 .hero{padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}
-.mask{overflow:hidden;padding-bottom:.2em;margin-bottom:-.14em}
-.name{font-family:var(--serif);font-size:clamp(64px,15.5vw,224px);line-height:.88;letter-spacing:-.035em;margin:0;white-space:nowrap}
-.name span{display:inline-block;transform:translateY(100%);opacity:0;animation:up .9s cubic-bezier(.2,.7,.1,1) forwards}
+.mask{overflow:hidden}
+.name{font-family:var(--serif);font-size:clamp(64px,15.5vw,224px);line-height:.88;letter-spacing:-.035em;margin:0;padding-bottom:.22em;white-space:nowrap}
+.name span{display:inline-block;transform:translateY(130%);opacity:0;animation:up .9s cubic-bezier(.2,.7,.1,1) forwards}
 .name span:nth-child(2){animation-delay:.08s}
 .name span:nth-child(3){animation-delay:.16s}
 @keyframes up{to{transform:none;opacity:1}}
-.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--ink);padding-top:28px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);margin-top:clamp(4px,.8vw,12px);border-top:1px solid var(--ink);padding-top:28px}
 .role{font-family:var(--serif);font-size:clamp(34px,4vw,54px);line-height:1.05;margin-bottom:26px;letter-spacing:-.01em}
 .intro{font-size:clamp(16.5px,1.4vw,18px);color:var(--soft);max-width:48ch;margin-bottom:30px}
 .badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:26px}
