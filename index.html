@@ -710,11 +710,15 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const nice = n => n.replace(/[-_]+/g, ' ');
   const fallback = [
     ['RAG-Chatbot', 'A facts-only RAG chatbot for mutual fund schemes', 'Python'],
+    ['IAM-PERMISSIONS-EXPLORER', 'Product case study: IAM Permissions Explorer', null],
+    ['chatgpt-speak-then-edit-prototype', 'Interactive mobile prototype: voice input with an editable draft', 'HTML'],
+    ['n8n-calendar-assistant', "n8n workflow: an AI agent emails me the day's two most important events", null],
     ['UC_AI-Discovery-Engine', "AI discovery engine: why customers do or don't book a home service again", 'Python'],
     ['UC-Home-Companion', 'AI household-service companion', 'Python'],
-    ['IAM-PERMISSIONS-EXPLORER', 'Product case study: IAM Permissions Explorer', null],
     ['reviewtrace', 'Customer review insights and approval-gated Google Docs workflow', 'Python'],
-    ['chatgpt-speak-then-edit-prototype', 'Interactive mobile prototype: voice input with an editable draft', 'HTML']
+    ['AIVA-Personalized-AI-Tutor', "AI tutor that answers students' questions from their textbooks", 'Jupyter Notebook'],
+    ['Kidney-stone-detection', 'Detects kidney stones in CT scans with CNN and SVM models', 'HTML'],
+    ['My-Portfolio', 'This site', 'HTML']
   ].map(([name, description, language]) => ({ name, description, language, html_url: 'https://github.com/' + USER + '/' + name }));
   let repos = [], showAll = false;
   const moreBtn = $('morerepos');
@@ -727,15 +731,15 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     moreBtn.textContent = showAll ? 'Show fewer' : `Show all ${repos.length} repositories`;
   };
   moreBtn.addEventListener('click', () => { showAll = !showAll; drawRepos(); });
-  fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`)
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(list => { repos = list.filter(r => !r.fork && !r.private && !r.archived); if (!repos.length) throw 0; })
-    .catch(() => { repos = fallback; })
-    .then(drawRepos);
+  const getJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject());
+  const own = list => { const mine = list.filter(r => !r.fork && !r.private && !r.archived); if (!mine.length) throw 0; return mine; };
+  getJSON('/api/repos').then(own)
+    .catch(() => getJSON(`https://api.github.com/users/${USER}/repos?per_page=100&sort=pushed`).then(own))
+    .catch(() => fallback)
+    .then(list => { repos = list; drawRepos(); });
 
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const getJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject());
   getJSON('/api/contributions')
     .catch(() => getJSON(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`))
     .then(data => {
