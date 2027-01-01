@@ -536,6 +536,27 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       wake: 'Live apps may take about 30 seconds to wake up.'
     },
     {
+      org: 'Client project', yr: '2026 · Healthcare · Node.js, SQLite',
+      how: 'What it does',
+      title: 'One portal to run a multi-branch clinic',
+      take: 'I built a system that handles billing, customers, memberships, staff, stock and cash for every branch.',
+      lead: 'Head office sees every branch side by side. Each branch sees only its own numbers.',
+      did: [
+        'Billing: pick the client and services, and the GST invoice builds live. Send it by WhatsApp, email or PDF, with split cash and UPI payments.',
+        'Repeat visits: memberships track hours and expiry, and a last-visit filter shows who is due a follow-up.',
+        'Cash control: daily settlement matches system totals with cash in hand, next to petty cash and stock tracking.',
+        'Management: revenue by branch and consultant, attendance, Excel export, an audit log and backups.'
+      ],
+      side: '',
+      shots: ['wide', [['img/clinic-billing.jpg', 'Billing screen with a live GST invoice preview', '1. Bill a client', 1110, 694],
+                       ['img/clinic-settlement.jpg', 'Daily settlement screen comparing system totals with cash in hand', '2. Match the cash at closing', 1110, 694],
+                       ['img/clinic-dashboard.jpg', 'Dashboard with revenue, branch card and recent invoices', '3. See how each branch is doing', 1110, 694]]],
+      nums: [['12', 'modules in one portal'], ['3', 'roles: admin, manager, front desk'], ['1 view', 'of every branch for head office']],
+      note: 'Client name removed. Screens show demo data.',
+      tags: ['Healthcare', 'Billing and GST', 'Role-based access', 'Node.js', 'SQLite'],
+      links: []
+    },
+    {
       org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
       title: "IAM Permissions Explorer: removing access teams don't need",
       take: 'Teams keep risky access because removing it might break production. I designed a safe way to remove it.',
@@ -580,8 +601,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         ${c.shots ? `<div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
         <div class="rk">${c.nums.map(([b, t]) => `<div><b>${b.replace('<', '&lt;')}</b><span>${t}</span></div>`).join('')}</div>
         ${c.note ? `<p class="note">${c.note}</p>` : ''}
-        <div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}${c.wake ? `<span class="note">${c.wake}</span>` : ''}</div>
-        <details class="how"><summary>How I did it</summary>
+        ${c.links.length ? `<div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}${c.wake ? `<span class="note">${c.wake}</span>` : ''}</div>` : ''}
+        <details class="how"><summary>${c.how || 'How I did it'}</summary>
           <p class="lead">${c.lead}</p>
           <div class="two${c.side ? '' : ' one'}"><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul>${c.side ? `<div class="side">${c.side}</div>` : ''}</div>
           <div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
@@ -618,7 +639,6 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
   const builds = [
     ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'Website for a foot reflexology brand.', [['Visit site ↗', 'https://footreflexe.in']]],
-    ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Billing and branch management, with separate logins for admins, managers and front desk.', []],
     ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers questions about five funds with a cited source, and refuses to give investment advice.', [['Code ↗', 'https://github.com/prajwalmrgowda/RAG-Chatbot']]],
     ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'Answers school students\' questions from their textbooks. Published in a peer-reviewed journal.', [['Read the paper ↗', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf'], ['Code ↗', 'https://github.com/prajwalmrgowda/AIVA-Personalized-AI-Tutor']]],
     ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Finds kidney stones in CT scans using CNN and SVM models.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]]

@@ -6,7 +6,7 @@ I'm a product manager with an engineering background in AI and machine learning,
 
 ## What's on the site
 
-- **Case studies:** voice input on ChatGPT mobile, repeat bookings for a home-services marketplace (my NextLeap graduation project), an IAM permissions explorer for cloud security teams, and ReviewTrace, which turns customer reviews into a weekly product pulse
+- **Case studies:** voice input on ChatGPT mobile, repeat bookings for a home-services marketplace (my NextLeap graduation project), a management portal for a multi-branch clinic, an IAM permissions explorer for cloud security teams, and ReviewTrace, which turns customer reviews into a weekly product pulse
 - **Experience:** NextLeap Product Manager Fellowship (Top Fellow), RisKey, MedTourEasy and Hindustan Aeronautics Limited
 - **Other projects:** client websites and software, AI assistants and my engineering projects
 - **GitHub:** my public repositories and contribution activity, loaded live from GitHub
