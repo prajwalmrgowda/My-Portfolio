@@ -125,9 +125,17 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .case .m b{display:block;color:var(--ink);font-weight:600}
 .case h3{text-wrap:balance;font-size:clamp(30px,3.3vw,48px);line-height:1.02;letter-spacing:-.015em;transition:color .25s}
 .case>button:hover h3{color:var(--acc)}
-.th{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:0 0;border:1px solid var(--line);border-radius:4px;background:#fff;transition:opacity .3s,transform .35s,border-color .25s}
+.th{--card:light-dark(#ffffff,#26262a);--rule:light-dark(#dededa,#45454b);display:block;width:100%;height:auto;aspect-ratio:8/5;background:var(--alt);border:1px solid var(--line);border-radius:6px;transition:opacity .3s,transform .35s,border-color .25s}
+.th text{font:600 17px var(--sans);letter-spacing:-.01em}
+.th .h{font-size:20px}.th .b{font-size:31px;letter-spacing:-.03em}
+.th .c{fill:var(--card);stroke:var(--line)}
+.th .a{fill:var(--acc)}.th .i{fill:var(--ink)}.th .l{fill:var(--rule)}
+.th .s{fill:var(--soft)}.th text.s{font-weight:500;font-size:15.5px}
+.th .o,.th .o2{fill:var(--bg)}
+.th .k,.th .k2{fill:none;stroke:var(--bg);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.th .d{stroke:var(--rule);stroke-width:1.5;stroke-dasharray:4 4}
+.th .r{stroke:var(--alt);stroke-width:5}
 @media(hover:hover){.case>button:hover .th{transform:scale(1.04);border-color:var(--ink)}}
-.case:first-child .th{object-position:50%}
 .case.open .th{opacity:0}
 .arrow{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s,background .25s,border-color .25s}
 .arrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -179,11 +187,13 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .kv span{font-size:14px;color:var(--soft)}
 .shots{display:grid;gap:14px;margin:0}
 .shots.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
-.shots.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:601px){.shots.wide:not(.phones){grid-template-columns:minmax(0,2.26fr) minmax(0,1fr);align-items:start}.shots.wide:not(.phones) figure:first-child{grid-row:1/3}}
+.shots.phones a{background:var(--alt);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.2vw,28px) 0}
 .shots figure{margin:0}
 .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
 .shots a{display:block;cursor:zoom-in}
-@media(hover:hover){.shots a:hover img{border-color:var(--ink)}}
+.shots.phones img{width:min(80%,224px);margin:0 auto;border:0;border-radius:0;background:none}
+@media(hover:hover){.shots a:hover img,.shots.phones a:hover{border-color:var(--ink)}}
 .shots figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
 .golinks .note{font-size:13px;color:var(--soft);align-self:center}
 @media(max-width:900px){
@@ -320,6 +330,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   .rk span{font-size:13px}
   .shots.wide{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .shots.wide figure{scroll-snap-align:start}
+  .shots.phones img{width:190px}
   .box{padding:18px}
   .bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 2.6em;gap:10px}
   .flow li{grid-template-columns:5.6em minmax(0,1fr)}
@@ -512,9 +523,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: bars('Aware of voice, but not using it', 'Survey of ChatGPT mobile users, n = 45', [['Know voice exists', 87, 1], ['Prefer typing', 56], ['Use voice regularly', 9]])
           + bars('Solution directions by RICE score', 'Reach × Impact × Confidence ÷ Effort', [['Merge into chat box', 144, 1], ['Guided first use', 42], ['Discreet mode', 30]], 144, ''),
-      shots: ['pair', [['img/chatgpt-speaking.jpg', 'Prototype: spoken words appear in grey in the chat box', 'Speak: the draft builds as you talk.', 668, 390],
-                         ['img/chatgpt-review.jpg', 'Prototype: the finished draft is editable before sending', 'Review: edit it, then send.', 668, 390]]],
-      nums: [['87%', 'know voice exists'], ['9%', 'use it regularly'], ['+15%', 'target lift in voice use']],
+      shots: ['wide phones', [['img/chatgpt-1-speak.webp', 'Prototype: spoken words appear in the chat box as you talk', '1. Speak, and the words appear', 704, 1280],
+                              ['img/chatgpt-2-edit.webp', 'Prototype: the finished draft can be edited before sending', '2. Fix anything before sending', 704, 1280],
+                              ['img/chatgpt-3-send.webp', 'Prototype: the message is sent and the reply arrives', '3. Send when it reads right', 704, 1280]]],      nums: [['87%', 'know voice exists'], ['9%', 'use it regularly'], ['+15%', 'target lift in voice use']],
       note: 'Survey of 45 people. Prototype built, not yet tested with users.',
       tags: ['User research', 'RICE', 'PRD', 'A/B test design', 'Prototype'],
       links: [['Try the prototype', 'https://chatgptprototype.vercel.app/'], ['PRD', 'docs/chatgpt-voice-3-prd.pdf'], ['User research', 'docs/chatgpt-voice-2-research.pdf'], ['Market analysis', 'docs/chatgpt-voice-1-market.pdf'], ['Code', 'https://github.com/prajwalmrgowda/chatgpt-speak-then-edit-prototype']]
@@ -600,11 +611,21 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       links: [['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']]
     }
   ];
+  // small drawings beside the case titles, coloured by the theme
+  const wave=[12,22,38,26,50,34,56,40,48,28,36,20,12].map((h,i)=>`<rect class="a" x="${62+i*12}" y="${100-h/2}" width="5" height="${h}" rx="2.5"/>`).join('');
+  const rows=[['Limits',108],['Accuracy',59],['Billing',49]].map(([t,w],i)=>`<text class="i" x="48" y="${71+i*32}">${t}</text><rect class="${i?'s':'a'}" x="140" y="${60+i*32}" width="${w}" height="12" rx="6"/>`).join('');
+  const art={
+   chatgpt:`<rect class="c" x="26" y="58" width="268" height="84" rx="42"/>${wave}<circle class="i" cx="252" cy="100" r="27"/><path class="k" d="M252 112V88M242 98l10-10 10 10"/>`,
+   'urban-company':`<rect class="a" x="96" y="30" width="198" height="46" rx="23"/><text class="o" x="195" y="59.5" text-anchor="middle">My tap is leaking</text><rect class="c" x="26" y="94" width="226" height="76" rx="18"/><circle class="i" cx="64" cy="132" r="21"/><path class="k" d="M55 132.500l6.500 6.500 12-13"/><text class="i h" x="98" y="129">Plumbing</text><text class="s" x="98" y="151">Suggested service</text>`,
+   clinic:`<rect class="c" x="26" y="26" width="154" height="148" rx="18"/><text class="i h" x="46" y="60">Invoice</text>${[80,98,116].map((y,i)=>`<rect class="l" x="46" y="${y}" width="${[58,44,52][i]}" height="7" rx="3.5"/><rect class="l" x="${[130,138,126][i]}" y="${y}" width="${[30,22,34][i]}" height="7" rx="3.5"/>`).join('')}<path class="d" d="M46 135h114"/><rect class="i" x="46" y="149" width="40" height="9" rx="4.500"/><rect class="i" x="122" y="149" width="38" height="9" rx="4.500"/>${['Branch 1','Branch 2','Branch 3'].map((t,i)=>`<rect class="${i?'c':'a'}" x="196" y="${34+i*47}" width="98" height="38" rx="19"/><text class="${i?'s':'o'}" x="245" y="${58.500+i*47}" text-anchor="middle">${t}</text>`).join('')}`,
+   iam:`<rect class="c" x="26" y="32" width="268" height="136" rx="18"/><text class="i b" x="48" y="82">7 of 260</text><text class="s" x="48" y="107">permissions used</text><rect class="l" x="48" y="129" width="224" height="12" rx="6"/><rect class="a" x="48" y="129" width="12" height="12" rx="6"/><rect class="i" x="204" y="54" width="68" height="36" rx="18"/><text class="o2" x="238" y="77.500" text-anchor="middle">Fix</text>`,
+   reviewtrace:`<rect class="c" x="26" y="30" width="248" height="128" rx="18"/>${rows}<circle class="a r" cx="270" cy="154" r="27"/><path class="k2" d="M258 154.500l8 8 15-16.500"/>`
+  };
   const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   $('cases').innerHTML = cases.map((c, i) => `
     <article class="case rv${i === 0 && !phone ? ' open' : ''}">
       <button type="button" aria-expanded="${i === 0 && !phone}" aria-controls="c${i}">
-        <span class="m"><b>${c.org}</b>${c.yr}</span><span><h3>${c.title}</h3><span class="take">${c.take}</span></span><img class="th" src="img/thumb-${c.th}.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="arrow">${arrow}</span>
+        <span class="m"><b>${c.org}</b>${c.yr}</span><span><h3>${c.title}</h3><span class="take">${c.take}</span></span><svg class="th" viewBox="0 0 320 200" aria-hidden="true" focusable="false">${art[c.th]}</svg><span class="arrow">${arrow}</span>
       </button>
       <div class="body" id="c${i}"><div><div class="feat">
         ${c.shots ? `<div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
@@ -781,7 +802,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const links = [...document.querySelectorAll('nav a:not(.cta)')];
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
+  }), { rootMargin: '-47% 0px -53% 0px' });
   ['work', 'experience', 'projects', 'skills', 'github'].forEach(id => spy.observe($(id)));
 
   const menu = $('menu'), sheet = $('sheet');
