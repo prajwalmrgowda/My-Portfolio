@@ -7,7 +7,11 @@
 <meta name="description" content="Prajwal M R — product manager based in Bengaluru, with an engineering background in AI and machine learning. Case studies, experience and prototypes.">
 <meta property="og:title" content="Prajwal M R — Product Manager">
 <meta property="og:description" content="Product manager who starts with users and builds the prototype too. Case studies, experience and prototypes.">
-<meta property="og:image" content="https://prajwalmr.vercel.app/photo.jpg">
+<meta property="og:image" content="https://prajwalmr.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://prajwalmr.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,12 +165,30 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .kv div:first-child{border-top:0}
 .kv b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;min-width:2.6em;color:var(--acc)}
 .kv span{font-size:14px;color:var(--soft)}
+.res{grid-column:2/4;border-left:3px solid var(--acc);background:var(--alt);padding:22px 24px;border-radius:0 4px 4px 0}
+.res h4{color:var(--acc);margin-bottom:10px}
+.res p{font-size:15.5px;margin:0}
+.res .rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin:16px 0 14px}
+.res .rk b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,42px);line-height:1}
+.res .rk span{display:block;font-size:13.5px;color:var(--soft);margin-top:6px}
+.res .note{font-size:13.5px;color:var(--soft)}
+.shots{grid-column:2/4;display:grid;gap:14px;margin:0}
+.shots.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feat .flow li{padding-left:0}.feat .flow li::before{content:none}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
+.shots a{display:block;cursor:zoom-in}
+@media(hover:hover){.shots a:hover img{border-color:var(--ink)}}
+.shots figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
+.golinks .note{font-size:13px;color:var(--soft);align-self:center}
 @media(max-width:900px){
   .case>button{grid-template-columns:minmax(0,1fr) 48px;gap:10px 14px}
   .case .m{grid-column:1/3}
   .arrow{width:48px;height:48px}
   .feat{grid-template-columns:1fr}
-  .feat .lead,.feat .side,.feat .left,.feat .tags{grid-column:1}
+  .feat .lead,.feat .side,.feat .left,.feat .tags,.feat .res,.feat .shots{grid-column:1}
+  .shots.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
   .feat>.sp{display:none}
 }
 
@@ -294,6 +316,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   .bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 2.6em;gap:10px}
   .flow li{grid-template-columns:5.6em minmax(0,1fr)}
   .kv b{font-size:28px}
+  .res{padding:18px}
   .job>button{padding:20px 0}
   .job h3{font-size:25px}
   .job .when{font-size:18px}
@@ -328,15 +351,15 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#github">GitHub</a>
       <a href="#skills">Skills</a>
+      <a href="#github">GitHub</a>
       <a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener" class="res">Resume</a>
       <a class="cta" href="#contact">Contact</a>
       <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><i></i><i></i></button>
     </nav>
   </div>
   <div class="sheet" id="sheet" hidden>
-    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#skills">Skills</a><a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
   </div>
 </header>
 
@@ -348,7 +371,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <div>
           <div class="badges"><span class="status"><i></i>Open to Product Manager and APM roles</span><a class="top" href="https://nextleap.app/portfolio/prajwalmr" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Top Fellow, NextLeap PM Fellowship</a></div>
           <p class="role">A product manager who starts with users and <span class="it">builds the prototype</span> too.</p>
-          <p class="intro">I gather the evidence, write the spec, and then build a working prototype to test it. Engineering degree in AI and machine learning, a year as a PM on an AI compliance product, and a 2026 product management fellowship at NextLeap.</p>
+          <p class="intro">I gather the evidence, write the spec, and then build a working prototype to test it. Engineering degree in AI and machine learning, a year as a product manager at RisKey, and Top Fellow in NextLeap's 2026 product management fellowship.</p>
           <div class="btns">
             <a class="btn primary" href="#work">View my work <span class="ar">→</span></a>
             <a class="btn" href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume <span class="ar">↓</span></a>
@@ -367,10 +390,10 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
   <div class="wrap">
     <div class="nums" id="nums">
-      <div><b data-n="1">1</b><span>year as a product manager at RisKey</span></div>
-      <div><b data-n="30" data-s="%">30%</b><span>efficiency gain on AI risk assessment</span></div>
-      <div><b data-n="5">5</b><span>AI prototypes built in 2026</span></div>
-      <div><b data-n="1">1</b><span>peer-reviewed publication</span></div>
+      <div><b data-n="100" data-s="+">100+</b><span>people surveyed, interviewed or user-tested in 2026</span></div>
+      <div><b data-n="3855">3,855</b><span>customer reviews analysed for one discovery project</span></div>
+      <div><b data-n="30" data-s="%">30%</b><span>efficiency gain on risk assessment at RisKey</span></div>
+      <div><b data-n="5">5</b><span>working prototypes built to test ideas</span></div>
     </div>
   </div>
 
@@ -385,7 +408,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   <section id="experience" style="padding-top:0">
     <div class="wrap">
       <h2 class="rv">Experience</h2>
-      <div class="kicker rv"><b>2023 – 2026</b><span>From machine learning engineering to product management.</span></div>
+      <div class="kicker rv"><b>2023 – 2026</b><span>From engineering to product management.</span></div>
       <div class="jobs" id="jobs"></div>
     </div>
   </section>
@@ -396,20 +419,6 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       <div class="kicker rv"><b>Built along the way</b><span>Client work, AI assistants and the engineering projects that got me here.</span></div>
       <div class="filters" id="filters" aria-label="Filter projects"></div>
       <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <section id="github" style="padding-top:0">
-    <div class="wrap">
-      <h2 class="rv">On <span class="it">GitHub</span></h2>
-      <div class="kicker rv"><b>Live from GitHub</b><span id="ghsum">My public repositories and contribution activity.</span></div>
-      <div class="gh rv">
-        <div class="cal-head"><b id="ghtotal">Contributions in the last year</b><a href="https://github.com/prajwalmrgowda" target="_blank" rel="noopener">View profile ↗</a></div>
-        <div class="cal-scroll" id="calscroll"><div class="cal" id="cal" role="img" aria-label="GitHub contribution calendar for the last year"></div></div>
-        <div class="cal-foot"><span id="caltip">Hover or tap a square to see the day.</span><span class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
-      </div>
-      <div class="repos" id="repos"></div>
-      <div class="more"><button type="button" id="morerepos" hidden>Show all repositories</button></div>
     </div>
   </section>
 
@@ -433,9 +442,23 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     </div>
   </section>
 
+  <section id="github" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rv">On <span class="it">GitHub</span></h2>
+      <div class="kicker rv"><b>Live from GitHub</b><span id="ghsum">My public repositories and contribution activity.</span></div>
+      <div class="gh rv">
+        <div class="cal-head"><b id="ghtotal">Contributions in the last year</b><a href="https://github.com/prajwalmrgowda" target="_blank" rel="noopener">View profile ↗</a></div>
+        <div class="cal-scroll" id="calscroll"><div class="cal" id="cal" role="img" aria-label="GitHub contribution calendar for the last year"></div></div>
+        <div class="cal-foot"><span id="caltip">Hover or tap a square to see the day.</span><span class="legend">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
+      </div>
+      <div class="repos" id="repos"></div>
+      <div class="more"><button type="button" id="morerepos" hidden>Show all repositories</button></div>
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="kicker"><b>Contact</b><span>Looking for product manager and APM roles, open to any domain.</span></div>
+      <div class="kicker"><b>Contact</b><span>Looking for APM and product manager roles. Based in Bengaluru, open to any domain.</span></div>
       <h2>Let's <em>talk.</em></h2>
       <div class="mail">
         <a href="mailto:prajwalmr920@gmail.com">prajwalmr920@gmail.com</a>
@@ -459,7 +482,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const phone = matchMedia('(max-width: 600px)').matches;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const words = ['User research', 'PRDs', 'RICE', 'RAG', 'MCP', 'Function calling', 'A/B tests', 'Golden-set evals', 'Prototypes', 'Metrics'];
+  const words = ['Discovery', 'User research', 'PRDs', 'Prioritisation', 'Metrics', 'Experiments', 'Roadmaps', 'Stakeholders', 'Prototyping', 'AI products'];
   const run = words.map((w, i) => i % 2 ? `<em>${w}</em>` : `<span>${w}</span>`).join('<span>✦</span>') + '<span>✦</span>';
   $('mq').innerHTML = run + run;
 
@@ -481,22 +504,34 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: bars('Aware of voice, but not using it', 'Survey of ChatGPT mobile users, n = 45', [['Know voice exists', 87, 1], ['Prefer typing', 56], ['Use voice regularly', 9]])
           + bars('Solution directions by RICE score', 'Reach × Impact × Confidence ÷ Effort', [['Merge into chat box', 144, 1], ['Guided first use', 42], ['Discreet mode', 30]], 144, ''),
+      shots: ['pair', [['img/chatgpt-speaking.jpg', 'Prototype: spoken words appear in grey in the chat box', 'While you speak, the draft builds in grey in the same box you type in.', 720, 420],
+                         ['img/chatgpt-review.jpg', 'Prototype: the finished draft is editable before sending', 'When you pause, it becomes normal text you can edit, then send.', 720, 420]]],
+      result: { h: 'Where it stands', p: 'PRD and a working prototype, submitted as the fellowship milestone. It has not been tested with users yet: the next step is a small usability check, then an A/B test against the current two-button flow.',
+        rk: [['+15%', 'target: share of sessions using voice, 3 months after launch'], ['1 control', 'instead of two unlabelled ones while recording'], ['4', 'error states designed: mic blocked, no speech, unclear words, cancel']] },
       tags: ['User research', 'RICE', 'PRD', 'A/B test design', 'Prototype'],
       links: [['Try the prototype', 'https://chatgptprototype.vercel.app/'], ['Code', 'https://github.com/prajwalmrgowda/chatgpt-speak-then-edit-prototype']]
     },
     {
       org: 'NextLeap graduation project', yr: '2026 · Marketplace · independent, not affiliated with Urban Company',
       title: "Why don't customers book a second home service?",
-      lead: 'An AI discovery engine that finds the reasons in public reviews, and an AI home companion that tests a fix with real users.',
+      lead: 'Even happy customers often call someone else first. 11 of 20 fully satisfied customers start somewhere other than Urban Company for their next need, usually a local professional they already know.',
       did: [
-        'Discovery engine collects reviews from 6 public sources daily, tags them against a 10-theme codebook with an LLM, and drops any tag not backed by a verbatim quote.',
-        'Validated the model against a hand-labelled golden set, fixed biased instructions in a second version, and weighted results to offset 1★/5★ review bias.',
-        'Home companion turns a household problem in plain words into one of six outcomes, using OpenAI function calling with strict schemas.',
-        'Safety does not depend on the model: a rule-based hazard check first, curated facts, and an output guard that blocks invented prices or bookings.'
+        'Mapped the 90-day repeat rate as a chain: a need comes up, UC comes to mind, the right help is found, they book, the job is done. Focused on the two stages a customer-side product can change.',
+        'Built an AI engine that tagged 3,855 public reviews from 7 sources. It ranked support as the top complaint, but only 8 of its 20 return labels matched my hand check, so I treated its ranking as hypotheses, not findings.',
+        'Tested them with a 50-person survey and 6 interviews: only 13 of 34 customers think of UC first, and some "repeat customers" use UC only when their usual person isn\'t free.',
+        'Built a home companion: describe a household problem in plain words and get a next step, including "any trusted local pro is fine" or "no service needed". A rule-based safety check runs before the AI, and it never books or messages.'
       ],
-      side: flow('How the discovery engine works', [['Collect', 'Reviews from 6 public sources, daily'], ['Tag', 'LLM labels theme and repeat signal'], ['Verify', 'Every tag must quote the review'], ['Validate', 'Golden set, precision and recall'], ['Synthesise', 'Drivers vs. barriers, ranked']]),
-      tags: ['Discovery research', 'LLM evaluation', 'Function calling', 'AI safety', 'Streamlit'],
-      links: [['Project deck', 'https://assets.nextleap.app/submissions/NL_UrbanCompany-e090c86d-f04c-40a6-b37f-cfd3abb1b031.pdf'], ['Discovery engine code', 'https://github.com/prajwalmrgowda/UC_AI-Discovery-Engine'], ['Companion code', 'https://github.com/prajwalmrgowda/UC-Home-Companion']]
+      side: bars('Where fully satisfied customers look first', 'Survey, customers whose last service fully met expectations, n = 20', [['Urban Company', 9], ['A local pro I know', 8, 1], ['Family or friends', 2], ['Google', 1]], 20, '')
+          + flow('How my thinking changed', [['Reviews', '"Support is the problem"'], ['Survey', '21 of 34 start elsewhere'], ['Interviews', 'UC is the backup'], ['Problem', 'Calling a known person feels easier']]),
+      shots: ['wide', [['img/uc-engine.jpg', 'Discovery engine dashboard showing 3,855 reviews analysed', 'Discovery engine: 3,855 reviews collected, 2,789 relevant.', 760, 479],
+                       ['img/uc-companion-tap.jpg', 'Home companion suggesting plumbing for a leaking tap', 'Leaking tap: plumbing, and any trusted local plumber is fine.', 760, 480],
+                       ['img/uc-companion-noservice.jpg', 'Home companion saying no service is needed', 'Everything works: no service needed right now.', 760, 480]]],
+      result: { h: 'Result', p: 'Usability test with 3 target customers who also use local professionals, plus 10 test messages on the live app.',
+        rk: [['3 of 3', 'found it easier than their usual way'], ['3.0 → 4.7', 'average confidence in the next step, out of 5'], ['9 of 10', 'test messages routed correctly, gas and sparks sent to safety steps']],
+        note: 'A small, friendly sample, so this shows usability, not retention. 2 of 3 asked to see prices, so I made the official price link more prominent; the one miss was a booking request that returned an error instead of a polite decline.' },
+      tags: ['Discovery research', 'Metric tree', 'Survey and interviews', 'LLM evaluation', 'Usability testing'],
+      links: [['Project deck', 'https://assets.nextleap.app/submissions/NL_UrbanCompany-e090c86d-f04c-40a6-b37f-cfd3abb1b031.pdf'], ['Try the companion', 'https://homecompanion-uc.streamlit.app/'], ['Discovery engine', 'https://urbancompany-ai-discovery.streamlit.app/'], ['Companion code', 'https://github.com/prajwalmrgowda/UC-Home-Companion'], ['Engine code', 'https://github.com/prajwalmrgowda/UC_AI-Discovery-Engine']],
+      note: 'Live apps may take about 30 seconds to wake up.'
     },
     {
       org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
@@ -511,6 +546,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <div><b>30%+</b><span>of granted permissions actually used</span></div>
         <div><b>&lt;7d</b><span>median time from flag to fix</span></div>
         <div><b>&lt;2</b><span>rollbacks per 100 fixes</span></div></div></div>`,
+      shots: ['wide', [['img/iam-explorer.jpg', 'Wireframe: list of identities sorted by fix impact', '1. Explorer: which users and apps to fix first.', 1200, 833],
+                       ['img/iam-identity.jpg', 'Wireframe: identity detail with confidence labels', '2. Identity detail: what is safe to remove.', 1200, 833],
+                       ['img/iam-fix.jpg', 'Wireframe: test the change, roll out, undo in one click', '3. Fix and roll out: test first, undo in one click.', 1200, 833]]],
       tags: ['B2B SaaS', 'Cloud security', 'Wireframes', 'Prioritisation', 'Metrics'],
       links: [['Case study on GitHub', 'https://github.com/prajwalmrgowda/IAM-PERMISSIONS-EXPLORER']]
     },
@@ -538,7 +576,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <span class="sp"></span><p class="lead">${c.lead}</p>
         <span class="sp"></span><div class="left"><h4>What I did</h4><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul></div>
         <div class="side">${c.side}</div>
-        <span class="sp"></span><div class="tags"><div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.links ? `<div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}</div>` : ''}</div>
+        ${c.shots ? `<span class="sp"></span><div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
+        ${c.result ? `<span class="sp"></span><div class="res"><h4>${c.result.h}</h4><p>${c.result.p}</p><div class="rk">${c.result.rk.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>${c.result.note ? `<p class="note">${c.result.note}</p>` : ''}</div>` : ''}
+        <span class="sp"></span><div class="tags"><div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.links ? `<div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}${c.note ? `<span class="note">${c.note}</span>` : ''}</div>` : ''}</div>
       </div></div></div>
     </article>`).join('');
 
@@ -577,11 +617,10 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const builds = [
     ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'A responsive, premium website for a foot reflexology brand, built with plain HTML, CSS and JavaScript.', [['Visit site ↗', 'https://footreflexe.in']]],
     ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Point-of-sale, billing and branch management for an aesthetic clinic and a spa, with role-based logins for admins, managers and front desk.', []],
-    ['AI', 'MVP · JavaScript · RisKey', 'EthiAI, EU AI Act compliance check', 'A quiz-based assessment that scores an AI system against EU AI Act risk categories and generates a PDF report.', []],
     ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers factual questions about five mutual fund schemes with one cited source per answer, and refuses investment advice or personal data.', [['Code ↗', 'https://github.com/prajwalmrgowda/RAG-Chatbot']]],
     ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'An AI tutor for high-school students using language models such as BERT, fine-tuned on educational data. Published in the International Journal of Science, Engineering and Technology.', [['Read the paper ↗', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf'], ['Code ↗', 'https://github.com/prajwalmrgowda/AIVA-Personalized-AI-Tutor']]],
-    ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Detects kidney stones in CT scan images using CNN and SVM classifiers, with image preprocessing for cleaner feature extraction.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]],
-    ['Engineering', 'Android · 2023', 'Fitness tracking app', 'An Android app to log workouts and track progress, plus an earlier database system for managing and tracking prison visitors.', []]
+    ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Detects kidney stones in CT scan images using CNN and SVM classifiers, with image preprocessing for cleaner feature extraction.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]]
+
   ];
   const kinds = [['All', 'All'], ['AI', 'AI products'], ['Client', 'Client work'], ['Engineering', 'Engineering']];
   $('filters').innerHTML = kinds.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${n}</button>`).join('');
@@ -700,7 +739,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     const t0 = performance.now();
     const step = t => {
       const p = Math.min(1, (t - t0) / 1200);
-      el.textContent = Math.round(n * (1 - (1 - p) ** 3)) + s;
+      el.textContent = Math.round(n * (1 - (1 - p) ** 3)).toLocaleString('en-IN') + s;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -711,7 +750,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   const spy = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'experience', 'projects', 'github', 'skills'].forEach(id => spy.observe($(id)));
+  ['work', 'experience', 'projects', 'skills', 'github'].forEach(id => spy.observe($(id)));
 
   const menu = $('menu'), sheet = $('sheet');
   const setMenu = open => { menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); sheet.hidden = !open; };
