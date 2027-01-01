@@ -119,12 +119,16 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 /* case studies */
 .cases{border-top:1px solid var(--line)}
 .case{border-bottom:1px solid var(--line)}
-.case>button{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 56px;gap:24px;align-items:center;width:100%;text-align:left;padding:clamp(24px,3vw,36px) 0;transition:padding .3s}
+.case>button{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) clamp(170px,16vw,224px) 56px;gap:24px;align-items:center;width:100%;text-align:left;padding:clamp(24px,3vw,36px) 0;transition:padding .3s}
 @media(hover:hover){.case>button:hover{padding-left:12px}}
 .case .m{font-size:13.5px;color:var(--soft);line-height:1.45}
 .case .m b{display:block;color:var(--ink);font-weight:600}
-.case h3{font-size:clamp(30px,3.8vw,54px);line-height:1.02;letter-spacing:-.015em;transition:color .25s}
+.case h3{text-wrap:balance;font-size:clamp(30px,3.3vw,48px);line-height:1.02;letter-spacing:-.015em;transition:color .25s}
 .case>button:hover h3{color:var(--acc)}
+.th{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:0 0;border:1px solid var(--line);border-radius:4px;background:#fff;transition:opacity .3s,transform .35s,border-color .25s}
+@media(hover:hover){.case>button:hover .th{transform:scale(1.04);border-color:var(--ink)}}
+.case:first-child .th{object-position:50%}
+.case.open .th{opacity:0}
 .arrow{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s,background .25s,border-color .25s}
 .arrow svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
 .case>button:hover .arrow{border-color:var(--ink)}
@@ -183,8 +187,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .shots figcaption{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
 .golinks .note{font-size:13px;color:var(--soft);align-self:center}
 @media(max-width:900px){
-  .case>button{grid-template-columns:minmax(0,1fr) 48px;gap:10px 14px}
-  .case .m{grid-column:1/3}
+  .case>button{grid-template-columns:minmax(0,1fr) 168px 48px;gap:10px 18px}
+  .case .m{grid-column:1/-1}
   .arrow{width:48px;height:48px}
   .feat{padding-left:0;padding-right:0}
   .how .two{grid-template-columns:1fr}
@@ -306,7 +310,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   .nums div+div{padding-left:14px}
   .nums b{font-size:48px}
   .nums span{font-size:13.5px}
-  .case>button{padding:22px 0}
+  .case>button{grid-template-columns:minmax(0,1fr) 48px;gap:10px 14px;padding:22px 0}
+  .th{grid-column:1/-1;order:1;aspect-ratio:auto;height:46vw;margin-top:6px;transition:height .5s cubic-bezier(.2,.7,.1,1),margin .5s cubic-bezier(.2,.7,.1,1),opacity .3s}
+  .case.open .th{height:0;margin-top:-10px;border-width:0}
   .case h3{font-size:clamp(27px,7.6vw,32px)}
   .feat{gap:20px}
   .case .take{font-size:15.5px;margin-top:8px}
@@ -391,7 +397,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
   <div class="wrap">
     <div class="nums" id="nums">
-      <div><b data-n="100" data-s="+">100+</b><span>people surveyed, interviewed or user-tested in 2026</span></div>
+      <div><b data-n="95">95</b><span>survey responses, plus 12 interviews, in 2026</span></div>
       <div><b data-n="3855">3,855</b><span>customer reviews analysed for one discovery project</span></div>
       <div><b data-n="30" data-s="%">30%</b><span>efficiency gain on risk assessment at RisKey</span></div>
       <div><b data-n="5">5</b><span>working prototypes built to test ideas</span></div>
@@ -494,7 +500,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
   const cases = [
     {
-      org: 'NextLeap PM Fellowship', yr: '2026 · Consumer AI',
+      th: 'chatgpt', org: 'NextLeap PM Fellowship', yr: '2026 · Consumer AI',
       title: 'Making voice the default way to talk to ChatGPT on mobile',
       take: 'Most people know ChatGPT has voice, but few use it. I merged two confusing buttons into one.',
       lead: 'Professionals open ChatGPT every day and know voice exists, yet almost none use it. Research showed a conversion gap, not an awareness gap.',
@@ -514,7 +520,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       links: [['Try the prototype', 'https://chatgptprototype.vercel.app/'], ['PRD', 'docs/chatgpt-voice-3-prd.pdf'], ['User research', 'docs/chatgpt-voice-2-research.pdf'], ['Market analysis', 'docs/chatgpt-voice-1-market.pdf'], ['Code', 'https://github.com/prajwalmrgowda/chatgpt-speak-then-edit-prototype']]
     },
     {
-      org: 'NextLeap graduation project', yr: '2026 · Marketplace · independent, not affiliated with Urban Company',
+      th: 'urban-company', org: 'NextLeap graduation project', yr: '2026 · Marketplace · independent, not affiliated with Urban Company',
       title: "Why don't customers book a second home service?",
       take: 'Even happy customers often call someone else first. I found out why and built a companion to test a fix.',
       lead: '11 of 20 fully satisfied customers start somewhere other than Urban Company for their next need, usually a local professional they already know.',
@@ -536,7 +542,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       wake: 'Live apps may take about 30 seconds to wake up.'
     },
     {
-      org: 'Client project', yr: '2026 · Healthcare · Node.js, SQLite',
+      th: 'clinic', org: 'Client project', yr: '2026 · Healthcare · Node.js, SQLite',
       how: 'What it does',
       title: 'One portal to run a multi-branch clinic',
       take: 'I built a system that handles billing, customers, memberships, staff, stock and cash for every branch.',
@@ -557,7 +563,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       links: []
     },
     {
-      org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
+      th: 'iam', org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
       title: "IAM Permissions Explorer: removing access teams don't need",
       take: 'Teams keep risky access because removing it might break production. I designed a safe way to remove it.',
       lead: 'Engineers can already see excess cloud permissions. What stops them removing them is the fear of breaking production, so I designed one flow around that fear.',
@@ -576,7 +582,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       links: [['Case study on GitHub', 'https://github.com/prajwalmrgowda/IAM-PERMISSIONS-EXPLORER']]
     },
     {
-      org: 'NextLeap · RAG and context engineering', yr: '2026 · AI tooling',
+      th: 'reviewtrace', org: 'NextLeap · RAG and context engineering', yr: '2026 · AI tooling',
       title: 'ReviewTrace: customer reviews into a weekly product pulse',
       take: 'Turns app reviews into a weekly summary, and a person approves it before anything is sent.',
       lead: 'Reads 512 ChatGPT app reviews, groups them into themes, writes a weekly pulse and explains a renewal-fee complaint from official policy. Nothing leaves without a human approving it.',
@@ -587,6 +593,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: flow('From reviews to action', [['Ingest', 'CSV checked for dates and duplicates'], ['Classify', 'Five bounded themes'], ['Pulse', 'Every claim linked to reviews'], ['Explain', 'Fee answered from policy text'], ['Approve', 'A person signs off first']]),
       nums: [['512', 'app reviews read'], ['5', 'themes'], ['1', 'human approval before anything is sent']],
+      shots: ['wide', [['img/reviewtrace-insights.jpg', 'ReviewTrace screen: 512 reviews grouped into themes', '1. See what stands out', 1200, 762],
+                       ['img/reviewtrace-pulse.jpg', 'ReviewTrace screen: weekly update with quotes, sources and three actions', '2. Read the weekly update', 1200, 762],
+                       ['img/reviewtrace-approve.jpg', 'ReviewTrace screen: a person ticks a box before anything is saved', '3. Approve before it is saved', 1200, 762]]],
       tags: ['MCP', 'RAG', 'Human in the loop', 'Python'],
       links: [['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']]
     }
@@ -595,7 +604,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   $('cases').innerHTML = cases.map((c, i) => `
     <article class="case rv${i === 0 && !phone ? ' open' : ''}">
       <button type="button" aria-expanded="${i === 0 && !phone}" aria-controls="c${i}">
-        <span class="m"><b>${c.org}</b>${c.yr}</span><span><h3>${c.title}</h3><span class="take">${c.take}</span></span><span class="arrow">${arrow}</span>
+        <span class="m"><b>${c.org}</b>${c.yr}</span><span><h3>${c.title}</h3><span class="take">${c.take}</span></span><img class="th" src="img/thumb-${c.th}.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="arrow">${arrow}</span>
       </button>
       <div class="body" id="c${i}"><div><div class="feat">
         ${c.shots ? `<div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
