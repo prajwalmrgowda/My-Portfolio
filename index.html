@@ -643,8 +643,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  fetch(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`)
-    .then(r => r.ok ? r.json() : Promise.reject())
+  const getJSON = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject());
+  getJSON('/api/contributions')
+    .catch(() => getJSON(`https://github-contributions-api.jogruber.de/v4/${USER}?y=last`))
     .then(data => {
       const days = (data.contributions || []).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
       if (!days.length) throw 0;
