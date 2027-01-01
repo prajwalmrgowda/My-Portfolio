@@ -132,15 +132,23 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
 .open>.body{grid-template-rows:1fr}
 .body>div{overflow:hidden}
-.feat{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,1fr);gap:24px;padding:0 0 clamp(36px,4vw,56px)}
-.feat .lead{grid-column:2/4;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);line-height:1.25;margin-bottom:8px}
-.feat h4{font-size:13.5px;font-weight:600;margin:0 0 12px;color:var(--soft)}
-.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:d}
-.feat li{font-size:15.5px;line-height:1.55;padding-left:30px;position:relative;counter-increment:d}
-.feat li::before{content:counter(d);position:absolute;left:0;top:0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--acc)}
-.feat .left{grid-column:2}
-.feat .side{grid-column:3}
-.feat .tags{grid-column:2/4;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.case .take{display:block;color:var(--soft);font-size:16.5px;line-height:1.5;margin-top:10px;max-width:60ch}
+.feat{display:grid;gap:20px;padding:0 80px clamp(36px,4vw,56px) calc(13em + 24px)}
+.feat .note{font-size:13.5px;color:var(--soft);margin:0}
+.rk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rk b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,46px);line-height:1;white-space:nowrap}
+.rk span{display:block;font-size:14px;line-height:1.45;color:var(--soft);margin-top:8px}
+.how{border-top:1px solid var(--line)}
+.how summary{cursor:pointer;font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-size:20px;font-weight:400;color:var(--acc)}
+.how[open] summary::after{content:"−"}
+.how .lead{font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.25;margin:8px 0 20px}
+.how .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:20px}
+.how .two.one{grid-template-columns:1fr}
+.feat ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:d;align-content:start}
+.feat ul li{font-size:15.5px;line-height:1.55;padding-left:30px;position:relative;counter-increment:d}
+.feat ul li::before{content:counter(d);position:absolute;left:0;top:0;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
 .go{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--acc);text-decoration:none}
@@ -165,17 +173,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .kv div:first-child{border-top:0}
 .kv b{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;min-width:2.6em;color:var(--acc)}
 .kv span{font-size:14px;color:var(--soft)}
-.res{grid-column:2/4;border-left:3px solid var(--acc);background:var(--alt);padding:22px 24px;border-radius:0 4px 4px 0}
-.res h4{color:var(--acc);margin-bottom:10px}
-.res p{font-size:15.5px;margin:0}
-.res .rk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin:16px 0 14px}
-.res .rk b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.2vw,42px);line-height:1}
-.res .rk span{display:block;font-size:13.5px;color:var(--soft);margin-top:6px}
-.res .note{font-size:13.5px;color:var(--soft)}
-.shots{grid-column:2/4;display:grid;gap:14px;margin:0}
+.shots{display:grid;gap:14px;margin:0}
 .shots.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
 .shots.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
-.feat .flow li{padding-left:0}.feat .flow li::before{content:none}
 .shots figure{margin:0}
 .shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:#fff}
 .shots a{display:block;cursor:zoom-in}
@@ -186,10 +186,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   .case>button{grid-template-columns:minmax(0,1fr) 48px;gap:10px 14px}
   .case .m{grid-column:1/3}
   .arrow{width:48px;height:48px}
-  .feat{grid-template-columns:1fr}
-  .feat .lead,.feat .side,.feat .left,.feat .tags,.feat .res,.feat .shots{grid-column:1}
-  .shots.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-  .feat>.sp{display:none}
+  .feat{padding-left:0;padding-right:0}
+  .how .two{grid-template-columns:1fr}
 }
 
 /* experience */
@@ -215,7 +213,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .filters button:hover{border-color:var(--ink);color:var(--ink)}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;min-height:270px;transition:background .3s,color .3s;animation:fade .45s ease both}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;min-height:220px;transition:background .3s,color .3s;animation:fade .45s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}}
 @media(hover:hover){.card:hover{background:var(--ink);color:var(--bg)}
 .card:hover .m,.card:hover p{color:color-mix(in srgb,var(--bg) 70%,transparent)}}
@@ -256,8 +254,8 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
 .skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
 .skills h3{font-size:36px;padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:6px}
 .skills ul{list-style:none;margin:0;padding:0}
-.skills li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px;transition:padding .2s,color .2s}
-@media(hover:hover){.skills li:hover{padding-left:8px;color:var(--acc)}}
+.skills ul{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px}
+.skills li{padding:6px 13px;border:1px solid var(--line);border-radius:999px;font-size:14px}
 .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(48px,6vw,80px)}
 .edu .m{font-size:13.5px;color:var(--soft);margin-bottom:8px}
 .edu b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin-bottom:10px}
@@ -311,12 +309,15 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   .case>button{padding:22px 0}
   .case h3{font-size:clamp(27px,7.6vw,32px)}
   .feat{gap:20px}
-  .feat .lead{font-size:21px}
+  .case .take{font-size:15.5px;margin-top:8px}
+  .rk{gap:12px}
+  .rk span{font-size:13px}
+  .shots.wide{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .shots.wide figure{scroll-snap-align:start}
   .box{padding:18px}
   .bar{grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 2.6em;gap:10px}
   .flow li{grid-template-columns:5.6em minmax(0,1fr)}
   .kv b{font-size:28px}
-  .res{padding:18px}
   .job>button{padding:20px 0}
   .job h3{font-size:25px}
   .job .when{font-size:18px}
@@ -371,7 +372,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <div>
           <div class="badges"><span class="status"><i></i>Open to Product Manager and APM roles</span><a class="top" href="https://nextleap.app/portfolio/prajwalmr" target="_blank" rel="noopener"><span aria-hidden="true">★</span> Top Fellow, NextLeap PM Fellowship</a></div>
           <p class="role">A product manager who starts with users and <span class="it">builds the prototype</span> too.</p>
-          <p class="intro">I gather the evidence, write the spec, and then build a working prototype to test it. Engineering degree in AI and machine learning, a year as a product manager at RisKey, and Top Fellow in NextLeap's 2026 product management fellowship.</p>
+          <p class="intro">A year as a product manager at RisKey, an engineering degree in AI and machine learning, and Top Fellow at NextLeap.</p>
           <div class="btns">
             <a class="btn primary" href="#work">View my work <span class="ar">→</span></a>
             <a class="btn" href="Prajwal-M-R-Resume.pdf" target="_blank" rel="noopener">Resume <span class="ar">↓</span></a>
@@ -400,7 +401,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   <section id="work">
     <div class="wrap">
       <h2 class="rv">Selected <span class="it">work</span></h2>
-      <div class="kicker rv"><b>Case studies</b><span>Open one to read the problem, what I did and what came of it.</span></div>
+      <div class="kicker rv"><b>Case studies</b><span>The short version first. Open the details if you want more.</span></div>
       <div class="cases" id="cases"></div>
     </div>
   </section>
@@ -436,7 +437,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         <div>
           <div class="m">Certifications</div>
           <b>Google Data Analytics Professional Certificate</b>
-          <p>Also from Infosys Springboard: The Complete Machine Learning Course with Python, Deep Learning for Developers, and Explore Machine Learning using Python. <a href="https://www.coursera.org/account/accomplishments/professional-cert/IB9I7EK0FWMG" target="_blank" rel="noopener">Verify certificate</a></p>
+          <p>Plus three Infosys Springboard courses in machine learning and Python. <a href="https://www.coursera.org/account/accomplishments/professional-cert/IB9I7EK0FWMG" target="_blank" rel="noopener">Verify certificate</a></p>
         </div>
       </div>
     </div>
@@ -495,6 +496,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
     {
       org: 'NextLeap PM Fellowship', yr: '2026 · Consumer AI',
       title: 'Making voice the default way to talk to ChatGPT on mobile',
+      take: 'Most people know ChatGPT has voice, but few use it. I merged two confusing buttons into one.',
       lead: 'Professionals open ChatGPT every day and know voice exists, yet almost none use it. Research showed a conversion gap, not an awareness gap.',
       did: [
         'Ran a 45-response survey and 6 interviews; found three root causes: social discomfort, a need to review before sending, and unfamiliarity.',
@@ -504,17 +506,18 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: bars('Aware of voice, but not using it', 'Survey of ChatGPT mobile users, n = 45', [['Know voice exists', 87, 1], ['Prefer typing', 56], ['Use voice regularly', 9]])
           + bars('Solution directions by RICE score', 'Reach × Impact × Confidence ÷ Effort', [['Merge into chat box', 144, 1], ['Guided first use', 42], ['Discreet mode', 30]], 144, ''),
-      shots: ['pair', [['img/chatgpt-speaking.jpg', 'Prototype: spoken words appear in grey in the chat box', 'While you speak, the draft builds in grey in the same box you type in.', 720, 420],
-                         ['img/chatgpt-review.jpg', 'Prototype: the finished draft is editable before sending', 'When you pause, it becomes normal text you can edit, then send.', 720, 420]]],
-      result: { h: 'Where it stands', p: 'PRD and a working prototype, submitted as the fellowship milestone. It has not been tested with users yet: the next step is a small usability check, then an A/B test against the current two-button flow.',
-        rk: [['+15%', 'target: share of sessions using voice, 3 months after launch'], ['1 control', 'instead of two unlabelled ones while recording'], ['4', 'error states designed: mic blocked, no speech, unclear words, cancel']] },
+      shots: ['pair', [['img/chatgpt-speaking.jpg', 'Prototype: spoken words appear in grey in the chat box', 'Speak: the draft builds as you talk.', 720, 420],
+                         ['img/chatgpt-review.jpg', 'Prototype: the finished draft is editable before sending', 'Review: edit it, then send.', 720, 420]]],
+      nums: [['87%', 'know voice exists'], ['9%', 'use it regularly'], ['+15%', 'target lift in voice use']],
+      note: 'Survey of 45 people. Prototype built, not yet tested with users.',
       tags: ['User research', 'RICE', 'PRD', 'A/B test design', 'Prototype'],
       links: [['Try the prototype', 'https://chatgptprototype.vercel.app/'], ['Code', 'https://github.com/prajwalmrgowda/chatgpt-speak-then-edit-prototype']]
     },
     {
       org: 'NextLeap graduation project', yr: '2026 · Marketplace · independent, not affiliated with Urban Company',
       title: "Why don't customers book a second home service?",
-      lead: 'Even happy customers often call someone else first. 11 of 20 fully satisfied customers start somewhere other than Urban Company for their next need, usually a local professional they already know.',
+      take: 'Even happy customers often call someone else first. I found out why and built a companion to test a fix.',
+      lead: '11 of 20 fully satisfied customers start somewhere other than Urban Company for their next need, usually a local professional they already know.',
       did: [
         'Mapped the 90-day repeat rate as a chain: a need comes up, UC comes to mind, the right help is found, they book, the job is done. Focused on the two stages a customer-side product can change.',
         'Built an AI engine that tagged 3,855 public reviews from 7 sources. It ranked support as the top complaint, but only 8 of its 20 return labels matched my hand check, so I treated its ranking as hypotheses, not findings.',
@@ -523,38 +526,38 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
       ],
       side: bars('Where fully satisfied customers look first', 'Survey, customers whose last service fully met expectations, n = 20', [['Urban Company', 9], ['A local pro I know', 8, 1], ['Family or friends', 2], ['Google', 1]], 20, '')
           + flow('How my thinking changed', [['Reviews', '"Support is the problem"'], ['Survey', '21 of 34 start elsewhere'], ['Interviews', 'UC is the backup'], ['Problem', 'Calling a known person feels easier']]),
-      shots: ['wide', [['img/uc-engine.jpg', 'Discovery engine dashboard showing 3,855 reviews analysed', 'Discovery engine: 3,855 reviews collected, 2,789 relevant.', 760, 479],
-                       ['img/uc-companion-tap.jpg', 'Home companion suggesting plumbing for a leaking tap', 'Leaking tap: plumbing, and any trusted local plumber is fine.', 760, 480],
-                       ['img/uc-companion-noservice.jpg', 'Home companion saying no service is needed', 'Everything works: no service needed right now.', 760, 480]]],
-      result: { h: 'Result', p: 'Usability test with 3 target customers who also use local professionals, plus 10 test messages on the live app.',
-        rk: [['3 of 3', 'found it easier than their usual way'], ['3.0 → 4.7', 'average confidence in the next step, out of 5'], ['9 of 10', 'test messages routed correctly, gas and sparks sent to safety steps']],
-        note: 'A small, friendly sample, so this shows usability, not retention. 2 of 3 asked to see prices, so I made the official price link more prominent; the one miss was a booking request that returned an error instead of a polite decline.' },
+      shots: ['wide', [['img/uc-engine.jpg', 'Discovery engine dashboard showing 3,855 reviews analysed', 'Engine that reads the reviews', 760, 479],
+                       ['img/uc-companion-tap.jpg', 'Home companion suggesting plumbing for a leaking tap', 'Suggests the right service', 760, 480],
+                       ['img/uc-companion-noservice.jpg', 'Home companion saying no service is needed', 'Says when none is needed', 760, 480]]],
+      nums: [['3 of 3', 'testers found it easier than their usual way'], ['3.0 → 4.7', 'average confidence, out of 5'], ['9 of 10', 'test messages handled correctly']],
+      note: 'A small usability test, not a retention result.',
       tags: ['Discovery research', 'Metric tree', 'Survey and interviews', 'LLM evaluation', 'Usability testing'],
       links: [['Project deck', 'https://assets.nextleap.app/submissions/NL_UrbanCompany-e090c86d-f04c-40a6-b37f-cfd3abb1b031.pdf'], ['Try the companion', 'https://homecompanion-uc.streamlit.app/'], ['Discovery engine', 'https://urbancompany-ai-discovery.streamlit.app/'], ['Companion code', 'https://github.com/prajwalmrgowda/UC-Home-Companion'], ['Engine code', 'https://github.com/prajwalmrgowda/UC_AI-Discovery-Engine']],
-      note: 'Live apps may take about 30 seconds to wake up.'
+      wake: 'Live apps may take about 30 seconds to wake up.'
     },
     {
       org: 'AccuKnox product assignment', yr: '2026 · B2B SaaS · Cloud security',
       title: "IAM Permissions Explorer: removing access teams don't need",
+      take: 'Teams keep risky access because removing it might break production. I designed a safe way to remove it.',
       lead: 'Engineers can already see excess cloud permissions. What stops them removing them is the fear of breaking production, so I designed one flow around that fear.',
       did: [
         'Confidence labels on every permission (Safe to remove, Review, Keep), and never "Safe" where logs have gaps.',
         'A pre-change check that replays 90 days of activity against the new policy, with one-click rollback.',
         'Phased roadmap: MVP on AWS; Slack, Jira, Terraform and other clouds next; auto-fix only once rollback rates earn that trust.'
       ],
-      side: `<div class="box"><div class="t">Six-month targets</div><div class="s">North star and guardrails</div><div class="kv">
-        <div><b>30%+</b><span>of granted permissions actually used</span></div>
-        <div><b>&lt;7d</b><span>median time from flag to fix</span></div>
-        <div><b>&lt;2</b><span>rollbacks per 100 fixes</span></div></div></div>`,
-      shots: ['wide', [['img/iam-explorer.jpg', 'Wireframe: list of identities sorted by fix impact', '1. Explorer: which users and apps to fix first.', 1200, 833],
-                       ['img/iam-identity.jpg', 'Wireframe: identity detail with confidence labels', '2. Identity detail: what is safe to remove.', 1200, 833],
-                       ['img/iam-fix.jpg', 'Wireframe: test the change, roll out, undo in one click', '3. Fix and roll out: test first, undo in one click.', 1200, 833]]],
+      side: '',
+      nums: [['30%+', 'of granted permissions actually used'], ['<7 days', 'from flag to fix'], ['<2', 'rollbacks per 100 fixes']],
+      note: 'Six-month targets I set for the design, not results.',
+      shots: ['wide', [['img/iam-explorer.jpg', 'Wireframe: list of identities sorted by fix impact', '1. Find what to fix first', 1200, 833],
+                       ['img/iam-identity.jpg', 'Wireframe: identity detail with confidence labels', '2. Check what is safe to remove', 1200, 833],
+                       ['img/iam-fix.jpg', 'Wireframe: test the change, roll out, undo in one click', '3. Fix it, with one-click undo', 1200, 833]]],
       tags: ['B2B SaaS', 'Cloud security', 'Wireframes', 'Prioritisation', 'Metrics'],
       links: [['Case study on GitHub', 'https://github.com/prajwalmrgowda/IAM-PERMISSIONS-EXPLORER']]
     },
     {
       org: 'NextLeap · RAG and context engineering', yr: '2026 · AI tooling',
       title: 'ReviewTrace: customer reviews into a weekly product pulse',
+      take: 'Turns app reviews into a weekly summary, and a person approves it before anything is sent.',
       lead: 'Reads 512 ChatGPT app reviews, groups them into themes, writes a weekly pulse and explains a renewal-fee complaint from official policy. Nothing leaves without a human approving it.',
       did: [
         'Sends approved summaries to Google Docs through real MCP calls, or drafts an email locally.',
@@ -562,6 +565,7 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
         "Documents its own limits plainly: no claims of semantic search or autonomous drafting it doesn't do."
       ],
       side: flow('From reviews to action', [['Ingest', 'CSV checked for dates and duplicates'], ['Classify', 'Five bounded themes'], ['Pulse', 'Every claim linked to reviews'], ['Explain', 'Fee answered from policy text'], ['Approve', 'A person signs off first']]),
+      nums: [['512', 'app reviews read'], ['5', 'themes'], ['1', 'human approval before anything is sent']],
       tags: ['MCP', 'RAG', 'Human in the loop', 'Python'],
       links: [['View code on GitHub', 'https://github.com/prajwalmrgowda/reviewtrace']]
     }
@@ -570,35 +574,33 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   $('cases').innerHTML = cases.map((c, i) => `
     <article class="case rv${i === 0 && !phone ? ' open' : ''}">
       <button type="button" aria-expanded="${i === 0 && !phone}" aria-controls="c${i}">
-        <span class="m"><b>${c.org}</b>${c.yr}</span><h3>${c.title}</h3><span class="arrow">${arrow}</span>
+        <span class="m"><b>${c.org}</b>${c.yr}</span><span><h3>${c.title}</h3><span class="take">${c.take}</span></span><span class="arrow">${arrow}</span>
       </button>
       <div class="body" id="c${i}"><div><div class="feat">
-        <span class="sp"></span><p class="lead">${c.lead}</p>
-        <span class="sp"></span><div class="left"><h4>What I did</h4><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul></div>
-        <div class="side">${c.side}</div>
-        ${c.shots ? `<span class="sp"></span><div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
-        ${c.result ? `<span class="sp"></span><div class="res"><h4>${c.result.h}</h4><p>${c.result.p}</p><div class="rk">${c.result.rk.map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>${c.result.note ? `<p class="note">${c.result.note}</p>` : ''}</div>` : ''}
-        <span class="sp"></span><div class="tags"><div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>${c.links ? `<div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}${c.note ? `<span class="note">${c.note}</span>` : ''}</div>` : ''}</div>
+        ${c.shots ? `<div class="shots ${c.shots[0]}">${c.shots[1].map(([src, alt, cap, w, h]) => `<figure><a href="${src}" target="_blank" rel="noopener" title="Open full size"><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></a><figcaption>${cap}</figcaption></figure>`).join('')}</div>` : ''}
+        <div class="rk">${c.nums.map(([b, t]) => `<div><b>${b.replace('<', '&lt;')}</b><span>${t}</span></div>`).join('')}</div>
+        ${c.note ? `<p class="note">${c.note}</p>` : ''}
+        <div class="golinks">${c.links.map(([t, u]) => `<a class="go" href="${u}" target="_blank" rel="noopener">${t} ↗</a>`).join('')}${c.wake ? `<span class="note">${c.wake}</span>` : ''}</div>
+        <details class="how"><summary>How I did it</summary>
+          <p class="lead">${c.lead}</p>
+          <div class="two${c.side ? '' : ' one'}"><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul>${c.side ? `<div class="side">${c.side}</div>` : ''}</div>
+          <div class="chips">${c.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        </details>
       </div></div></div>
     </article>`).join('');
 
   const jobs = [
     ['Aug – Dec 2026', 'Product Management Fellow · Top Fellow', 'NextLeap', '14-week fellowship · Bengaluru', [
-      'Recognised as a Top Fellow in the 14-week Product Manager Fellowship.',
-      'Ran end-to-end product work on real products: research, PRDs, prioritisation, metrics and prototypes.',
-      'Modules: systems thinking and outcome mapping; user segmentation and research; wireframes, success metrics and prioritisation; AI system design, LLM prompting and RAG; context engineering with MCP tool calling and approval gating.',
-      'Built AI prototypes with RAG, MCP and function calling to test product ideas, including a graduation project on repeat bookings.',
-      'See all my fellowship work on my <a href="https://nextleap.app/portfolio/prajwalmr" target="_blank" rel="noopener">NextLeap portfolio ↗</a>.']],
+      'Took product ideas from research to PRD to working prototype, including a graduation project on repeat bookings.',
+      'See the work on my <a href="https://nextleap.app/portfolio/prajwalmr" target="_blank" rel="noopener">NextLeap portfolio ↗</a>.']],
     ['Dec 2024 – Dec 2025', 'Product Management Trainee → Junior Technical PM', 'RisKey', 'Netherlands, remote', [
-      'Developed EthiAI, a quiz-based AI compliance tool (MVP) that helps companies meet the EU AI Act, with risk scoring and PDF report generation.',
-      'Improved the efficiency of AI-driven risk assessment models by 30% through prompt engineering.',
-      'Owned product logic, contributed to frontend development and shaped client interaction workflows across teams.',
-      'Converted from trainee to a full-time role on the strength of this work.']],
+      'Built EthiAI, an MVP that helps companies check their AI against the EU AI Act.',
+      'Made AI risk assessment 30% more efficient through prompt engineering.',
+      'Moved from trainee to a full-time role.']],
     ['Oct – Nov 2024', 'Data Analytics Trainee', 'MedTourEasy', 'Remote', [
-      'Analysed 1,000+ records with Pandas and NumPy, found a 2–3 year age difference between left- and right-handed people, and visualised the results.']],
+      'Analysed 1,000+ records with Pandas and NumPy and visualised the results.']],
     ['Aug – Sep 2023', 'Machine Learning Project Intern', 'Hindustan Aeronautics Limited (MCSRDC)', 'Bengaluru', [
-      'Built an autonomous aircraft take-off system with reinforcement learning, improving efficiency by 12% and reducing take-off variability by 15%.',
-      'Trained models in TensorFlow and PyTorch with 95% real-time decision accuracy.']]
+      'Built an aircraft take-off system with reinforcement learning: 12% more efficient, 15% less variable.']]
   ];
   $('jobs').innerHTML = jobs.map(([when, role, org, where, pts], i) => `
     <div class="job rv${i < (phone ? 1 : 2) ? ' open' : ''}">
@@ -615,11 +617,11 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   }));
 
   const builds = [
-    ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'A responsive, premium website for a foot reflexology brand, built with plain HTML, CSS and JavaScript.', [['Visit site ↗', 'https://footreflexe.in']]],
-    ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Point-of-sale, billing and branch management for an aesthetic clinic and a spa, with role-based logins for admins, managers and front desk.', []],
-    ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers factual questions about five mutual fund schemes with one cited source per answer, and refuses investment advice or personal data.', [['Code ↗', 'https://github.com/prajwalmrgowda/RAG-Chatbot']]],
-    ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'An AI tutor for high-school students using language models such as BERT, fine-tuned on educational data. Published in the International Journal of Science, Engineering and Technology.', [['Read the paper ↗', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf'], ['Code ↗', 'https://github.com/prajwalmrgowda/AIVA-Personalized-AI-Tutor']]],
-    ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Detects kidney stones in CT scan images using CNN and SVM classifiers, with image preprocessing for cleaner feature extraction.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]]
+    ['Client', 'Client website · live', 'Foot Reflexe by Spa Le Paris', 'Website for a foot reflexology brand.', [['Visit site ↗', 'https://footreflexe.in']]],
+    ['Client', 'Client software · Node.js, SQLite', 'Clinic and spa billing system', 'Billing and branch management, with separate logins for admins, managers and front desk.', []],
+    ['AI', 'RAG chatbot · Python', 'Mutual fund facts assistant', 'Answers questions about five funds with a cited source, and refuses to give investment advice.', [['Code ↗', 'https://github.com/prajwalmrgowda/RAG-Chatbot']]],
+    ['AI', 'Final-year project · published', 'AIVA, a personalised AI tutor', 'Answers school students\' questions from their textbooks. Published in a peer-reviewed journal.', [['Read the paper ↗', 'https://www.ijset.in/wp-content/uploads/IJSET_V12_issue3_535.pdf'], ['Code ↗', 'https://github.com/prajwalmrgowda/AIVA-Personalized-AI-Tutor']]],
+    ['Engineering', 'Computer vision · 2023', 'Kidney stone detection', 'Finds kidney stones in CT scans using CNN and SVM models.', [['Code ↗', 'https://github.com/prajwalmrgowda/Kidney-stone-detection']]]
 
   ];
   const kinds = [['All', 'All'], ['AI', 'AI products'], ['Client', 'Client work'], ['Engineering', 'Engineering']];
@@ -635,9 +637,9 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   draw('All');
 
   const skills = [
-    ['Product', ['User research and interviews', 'PRDs and requirement gathering', 'Prioritisation (RICE, MoSCoW)', 'Metrics, north stars and guardrails', 'A/B test design', 'Roadmaps, Agile and Scrum']],
-    ['AI', ['LLM products and prompt engineering', 'RAG and context engineering', 'Function calling and MCP', 'Evaluation with golden sets', 'Guardrails and AI safety', 'Model fine-tuning']],
-    ['Data and build', ['SQL and Python', 'Pandas, NumPy, Scikit-learn', 'Power BI and Matplotlib', 'TensorFlow and PyTorch', 'Streamlit, HTML, JavaScript, Node.js', 'Git and AWS']],
+    ['Product', ['User research', 'PRDs', 'RICE, MoSCoW', 'Metrics', 'A/B tests', 'Roadmaps', 'Agile, Scrum']],
+    ['AI', ['Prompting', 'RAG', 'MCP', 'Function calling', 'Evaluation', 'AI safety', 'Fine-tuning']],
+    ['Data and build', ['SQL', 'Python', 'Pandas', 'Power BI', 'TensorFlow', 'PyTorch', 'JavaScript', 'Node.js', 'Streamlit', 'AWS']],
     ['Tools', ['ChatGPT', 'Claude', 'Cursor', 'Figma', 'n8n', 'Vercel and GitHub']]
   ];
   $('skillcols').innerHTML = skills.map(([h, items]) => `<div><h3>${h}</h3><ul>${items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('');
@@ -666,11 +668,11 @@ nav a.cta{color:var(--bg);background:var(--ink);border-radius:999px;padding:9px 
   let repos = [], showAll = false;
   const moreBtn = $('morerepos');
   const drawRepos = () => {
-    const list = showAll ? repos : repos.slice(0, 6);
+    const list = showAll ? repos : repos.slice(0, 3);
     $('repos').innerHTML = list.map((r, i) => `<a class="repo" href="${esc(r.html_url)}" target="_blank" rel="noopener" style="animation-delay:${i * 50}ms">
       <span class="rn">${esc(nice(r.name))}</span><p class="rd">${esc(r.description || 'No description yet.')}</p>
       <span class="rm">${r.language ? `<span><i class="dot" style="background:${langColor[r.language] || '#8b8b8b'}"></i>${esc(r.language)}</span>` : ''}${r.pushed_at ? `<span>Updated ${ago(r.pushed_at)}</span>` : ''}${r.stargazers_count ? `<span>★ ${+r.stargazers_count}</span>` : ''}</span></a>`).join('');
-    moreBtn.hidden = repos.length <= 6;
+    moreBtn.hidden = repos.length <= 3;
     moreBtn.textContent = showAll ? 'Show fewer' : `Show all ${repos.length} repositories`;
   };
   moreBtn.addEventListener('click', () => { showAll = !showAll; drawRepos(); });
